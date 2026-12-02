@@ -1,4 +1,17 @@
+import type { ImageMetadata } from 'astro';
 import { astroPosts } from '../content/astro-posts';
+
+const thumbnailModules = import.meta.glob<ImageMetadata>('../assets/post-thumbnails/*.webp', {
+  eager: true,
+  import: 'default',
+});
+
+const thumbnailBySlug = new Map<string, ImageMetadata>(
+  Object.entries(thumbnailModules).map(([path, image]) => [
+    path.split('/').pop()!.replace(/\.webp$/, ''),
+    image,
+  ]),
+);
 
 export interface ListedPost {
   slug: string;
@@ -10,6 +23,7 @@ export interface ListedPost {
   categories: string[];
   link: string;
   isAiGenerated?: boolean;
+  thumbnail?: ImageMetadata;
 }
 
 export async function getListedPosts(): Promise<ListedPost[]> {
@@ -25,6 +39,7 @@ export async function getListedPosts(): Promise<ListedPost[]> {
       categories: post.categories,
       link: `/posts/${post.slug}/`,
       isAiGenerated: post.isAiGenerated ?? false,
+      thumbnail: thumbnailBySlug.get(post.slug),
     }))
     .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 }

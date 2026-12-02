@@ -186,10 +186,20 @@ body {
   color: inherit;
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 180px;
+  overflow: hidden;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     border-color 180ms ease;
+}
+.post-card__thumb {
+  display: block;
+  width: calc(100% + 2.7rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -1.35rem -1.35rem 0;
 }
 .post-card h2 {
   margin: 0;

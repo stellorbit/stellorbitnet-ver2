@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION } from '../consts';
 import { getListedPosts } from '../lib/posts';
@@ -32,6 +33,9 @@ const posts = await getListedPosts();
 			<div class="post-list">
 				{posts.map((post) => (
 					<a class="post-card" href={post.link}>
+						{post.thumbnail && (
+							<Image class="post-card__thumb" src={post.thumbnail} width={1020} height={574} alt="" />
+						)}
 						<div class="card-meta-row">
 							<p class="card-meta">{post.pubDate.toLocaleDateString('ja-JP')}</p>
 							{post.isAiGenerated && <span class="badge-ai">AI生成</span>}

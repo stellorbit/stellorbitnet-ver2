@@ -2,6 +2,7 @@
 import ArticleBody from '../../articles/delonghi-mdh-conquer.astro';
 import { getAstroPost } from '../../content/astro-posts';
 import BlogPost from '../../layouts/BlogPost.astro';
+import thumbnail from '../../assets/post-thumbnails/delonghi-mdh-conquer.webp';
 
 const post = getAstroPost('delonghi-mdh-conquer');
 
@@ -16,6 +17,7 @@ if (!post) {
 	pubDate={post.pubDate}
 	updatedDate={post.updatedDate}
 	headings={post.headings}
+	heroImage={thumbnail}
 >
 	<ArticleBody />
 </BlogPost>

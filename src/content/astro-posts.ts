@@ -378,7 +378,6 @@ export const astroPosts: AstroPostMeta[] = [
 		pubDate: new Date("2026-11-25"),
 		tags: ["ホロじゃん","雀魂","麻雀一番街","天鳳","MJ"],
 		categories: ["ゲーム","レビュー","麻雀"],
-		draft: true,
 		headings: [
 		  { depth: 2, slug: "intro", text: "前から期待していた「ホロじゃん」、自身の誕生日についにリリース。" },
 		  { depth: 2, slug: "self-ip", text: "他社ゲームとのコラボを経て、自社IPでリリースする凄さ。" },

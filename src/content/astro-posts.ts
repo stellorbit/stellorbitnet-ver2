@@ -218,13 +218,12 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'x-com-deprecate',
-    title:
-      '"X（旧Twitter）の「コミュニティ機能」5月6日に廃止。後継機能としてチャット機能に「グループチャット」を追加。"',
-    description:
-      'Xのプロダクト責任者が「コミュニティの廃止」と「グループチャットの追加」をポストで発表。実質的な猶予は2週間程度。',
-    pubDate: new Date('2026-04-23'),
-    tags: ['SNS', 'X', 'Twitter'],
-    categories: ['PC/IT'],
+    title: "\"X（旧Twitter）の「コミュニティ機能」5月6日に廃止。後継機能としてチャット機能に「グループチャット」を追加。\"",
+    description: "Xのプロダクト責任者が「コミュニティの廃止」と「グループチャットの追加」をポストで発表。実質的な猶予は2週間程度。",
+    pubDate: new Date("2026-04-23"),
+    tags: ["SNS","X","Twitter"],
+    categories: ["PC/IT"],
+		draft: true,
     headings: [
       { depth: 2, slug: "intro", text: "Xのプロダクト責任者から発表された衝撃の内容。" },
       { depth: 2, slug: "nikitasaid", text: "2つの「大きな変更」" },

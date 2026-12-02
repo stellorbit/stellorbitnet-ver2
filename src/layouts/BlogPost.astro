@@ -7,8 +7,10 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import GiscusComments from '../components/GiscusComments.astro';
 import Header from '../components/Header.astro';
+import PostRow from '../components/PostRow.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { SITE_TITLE } from '../consts';
+import { getListedPosts } from '../lib/posts';
 
 interface Props {
   title: string;
@@ -29,6 +31,16 @@ const {
   headings = [],
   isAiGenerated = false,
 } = Astro.props;
+
+const currentSlug = Astro.url.pathname.replace(/^\/posts\//, '').replace(/\/$/, '');
+const allPosts = await getListedPosts();
+const currentPost = allPosts.find((post) => post.slug === currentSlug);
+const primaryCategory = currentPost?.primaryCategory;
+const relatedPosts = primaryCategory
+  ? allPosts
+      .filter((post) => post.slug !== currentSlug && post.primaryCategory === primaryCategory)
+      .slice(0, 3)
+  : [];
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const heroImageURL = heroImage ? new URL(heroImage.src, Astro.site).href : undefined;
@@ -126,6 +138,7 @@ const breadcrumbSchema = {
               }
               {isAiGenerated && <span class="badge-ai">AI生成記事</span>}
             </div>
+            {primaryCategory && <p class="post-row__cat">{primaryCategory}</p>}
             <h1>{title}</h1>
             <p>{description}</p>
           </div>
@@ -134,6 +147,18 @@ const breadcrumbSchema = {
             <slot />
           </div>
           <ArticleShareBar title={title} url={Astro.url.href} />
+          {
+            relatedPosts.length > 0 && (
+              <section class="related-posts" aria-labelledby="related-posts-title">
+                <h2 id="related-posts-title" class="related-posts__title">関連記事</h2>
+                <div class="post-list">
+                  {relatedPosts.map((post) => (
+                    <PostRow post={post} variant="compact" />
+                  ))}
+                </div>
+              </section>
+            )
+          }
           <GiscusComments />
         </div>
       </article>

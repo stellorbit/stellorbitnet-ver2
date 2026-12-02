@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import PostRow from '../components/PostRow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION } from '../consts';
 import { getListedPosts } from '../lib/posts';
@@ -25,30 +25,13 @@ const posts = await getListedPosts();
 		<section class="content-panel" style="margin-top: 1.5rem;">
 			<div class="page-heading">
 				<p class="eyebrow">Articles</p>
-				<h1>記事一覧</h1>
+				<h2 class="page-heading__title">記事一覧</h2>
 				<p class="page-lead">
 					公開済みの記事を新しい順に表示しています。
 				</p>
 			</div>
 			<div class="post-list">
-				{posts.map((post) => (
-					<a class="post-card" href={post.link}>
-						{post.thumbnail && (
-							<Image class="post-card__thumb" src={post.thumbnail} width={1020} height={574} alt="" />
-						)}
-						<div class="card-meta-row">
-							<p class="card-meta">{post.pubDate.toLocaleDateString('ja-JP')}</p>
-							{post.isAiGenerated && <span class="badge-ai">AI生成</span>}
-						</div>
-						<h2>{post.title}</h2>
-						<p>{post.description}</p>
-						{post.tags.length > 0 && (
-							<ul class="tag-list">
-								{post.tags.slice(0, 3).map((tag) => <li>{tag}</li>)}
-							</ul>
-						)}
-					</a>
-				))}
+				{posts.map((post) => <PostRow post={post} maxTags={3} />)}
 			</div>
 		</section>
 	</div>

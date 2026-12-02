@@ -21,6 +21,7 @@ export interface ListedPost {
   updatedDate?: Date;
   tags: string[];
   categories: string[];
+  primaryCategory?: string;
   link: string;
   isAiGenerated?: boolean;
   thumbnail?: ImageMetadata;
@@ -37,6 +38,7 @@ export async function getListedPosts(): Promise<ListedPost[]> {
       updatedDate: post.updatedDate,
       tags: post.tags,
       categories: post.categories,
+      primaryCategory: post.categories[0],
       link: `/posts/${post.slug}/`,
       isAiGenerated: post.isAiGenerated ?? false,
       thumbnail: thumbnailBySlug.get(post.slug),

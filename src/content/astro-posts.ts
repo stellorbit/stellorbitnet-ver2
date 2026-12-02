@@ -331,7 +331,7 @@ export const astroPosts: AstroPostMeta[] = [
 	{
 		slug: "cloudflare-worker",
 		title: "Cloudflare Worker移行テスト記事＋格闘の記録。",
-		description: "これまでローカルでやっていた記事執筆を出先でもできるようリモートで設定しようとしたら色々地獄を見た、というテスト記事兼奮闘記。",
+		description: "これまでローカルでやっていた記事執筆を出先でもできるようリモートで設定しようとしたら色々地獄を見た、というテスト記事兼奮闘記。動作検証の記録です。",
 		pubDate: new Date("2026-10-08"),
 		tags: ["Cloudflare Worker"],
 		categories: ["サイト運営", "雑記"],

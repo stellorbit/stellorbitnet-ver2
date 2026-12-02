@@ -333,7 +333,8 @@ export const astroPosts: AstroPostMeta[] = [
 		description: "これまでローカルでやっていた記事執筆を出先でもできるようリモートで設定しようとしたら色々地獄を見た、というテスト記事兼奮闘記。動作検証の記録です。",
 		pubDate: new Date("2026-10-08"),
 		tags: ["Cloudflare Worker"],
-		categories: ["サイト運営", "雑記"],
+		categories: ["サイト運営","雑記"],
+		draft: true,
 		headings: [
 		  { depth: 2, slug: "intro", text: "Cloudflare Workerへ移行しました。" },
 		  { depth: 2, slug: "ai任せでも大変だった移行作業", text: "AI任せでも大変だった移行作業" },

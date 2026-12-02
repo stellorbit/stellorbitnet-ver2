@@ -381,10 +381,16 @@ export const astroPosts: AstroPostMeta[] = [
 		draft: true,
 		headings: [
 		  { depth: 2, slug: "intro", text: "前から期待していた「ホロじゃん」、自身の誕生日についにリリース。" },
-		  { depth: 2, slug: "他社ゲームとのコラボを経て-自社ipでリリースする凄さ", text: "他社ゲームとのコラボを経て、自社IPでリリースする凄さ。" },
-		  { depth: 2, slug: "全てのゲームのいいとこ取りにプラスアルファな対局テンポとアシスト", text: "全てのゲームのいいとこ取りにプラスアルファな対局テンポとアシスト" },
-		  { depth: 3, slug: "アシスト機能の代表例", text: "アシスト機能の代表例" },
-		  { depth: 3, slug: "設定項目", text: "設定項目" }
+		  { depth: 2, slug: "self-ip", text: "他社ゲームとのコラボを経て、自社IPでリリースする凄さ。" },
+		  { depth: 2, slug: "game-tempo", text: "全てのゲームのいいとこ取りにプラスアルファな対局テンポとアシスト" },
+		  { depth: 3, slug: "assist", text: "アシスト機能の代表例" },
+		  { depth: 3, slug: "setting", text: "設定項目" },
+		  { depth: 2, slug: "new-title", text: "新規タイトルゆえまだ課題は残る" },
+		  { depth: 3, slug: "voice", text: "ホロメンのボイスの頻度調整・ボイス追加" },
+		  { depth: 3, slug: "osusume", text: "オススメ表示・役候補アシストの「甘さ」" },
+		  { depth: 3, slug: "点数移動時の何らかの表示が欲しい", text: "点数移動時の何らかの表示が欲しい" },
+		  { depth: 2, slug: "matome", text: "まとめ：多分初期から盛り上がった史上初の麻雀ゲーム。これからに期待。" },
+		  { depth: 3, slug: "初心者の方におすすめの遊び方", text: "初心者の方におすすめの遊び方" }
 		],
 	}
 ];

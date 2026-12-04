@@ -410,7 +410,8 @@ export const astroPosts: AstroPostMeta[] = [
 		  { depth: 2, slug: "case2", text: "他人の動きを見るケース" },
 		  { depth: 3, slug: "reach", text: "リーチ・染め手・「321の鳴き」" },
 		  { depth: 3, slug: "tobi", text: "自分が3位で、飛びそうな人がいるとき" },
-		  { depth: 2, slug: "まとめ-麻雀は-もっと自分勝手に打っていい", text: "まとめ：麻雀は、もっと自分勝手に打っていい" }
+		  { depth: 2, slug: "まとめ-麻雀は-もっと自分勝手に打っていい", text: "まとめ：麻雀は、もっと自分勝手に打っていい" },
+		  { depth: 3, slug: "最後に宣伝", text: "最後に宣伝" }
 		],
 	}
 ];

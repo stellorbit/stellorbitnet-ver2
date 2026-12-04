@@ -391,6 +391,18 @@ export const astroPosts: AstroPostMeta[] = [
 		  { depth: 2, slug: "matome", text: "まとめ：多分初期から盛り上がった史上初の麻雀ゲーム。これからに期待。" },
 		  { depth: 3, slug: "初心者の方におすすめの遊び方", text: "初心者の方におすすめの遊び方" }
 		],
+	},
+	{
+		slug: "mahjong-is-selfish",
+		title: "麻雀は、もっと自分勝手に打っていい",
+		description: "麻雀である程度のランクまで行ったけど、そこから伸びない・・・その原因は、「他人を気にしすぎる」ことかもしれません。もっと自分勝手に打っていいと個人的には思います。",
+		pubDate: new Date("2026-12-04"),
+		tags: [],
+		categories: ["麻雀", "コラム"],
+		draft: true,
+		headings: [
+		  { depth: 2, slug: "intro", text: "本文" }
+		],
 	}
 ];
 

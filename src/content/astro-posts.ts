@@ -401,7 +401,16 @@ export const astroPosts: AstroPostMeta[] = [
 		categories: ["麻雀", "コラム"],
 		draft: true,
 		headings: [
-		  { depth: 2, slug: "intro", text: "本文" }
+		  { depth: 2, slug: "intro", text: "杞憂民になってない？" },
+		  { depth: 2, slug: "selfish", text: "元々麻雀は「自分本位」で考えるゲームである" },
+		  { depth: 3, slug: "myself", text: "自分が先制の場合" },
+		  { depth: 3, slug: "other", text: "自分が後手を踏んだ場合" },
+		  { depth: 3, slug: "question", text: "ここでクエスチョン" },
+		  { depth: 3, slug: "点数状況-も自分のためのもの", text: "「点数状況」も自分のためのもの" },
+		  { depth: 2, slug: "case2", text: "他人の動きを見るケース" },
+		  { depth: 3, slug: "reach", text: "リーチ・染め手・「321の鳴き」" },
+		  { depth: 3, slug: "tobi", text: "自分が3位で、飛びそうな人がいるとき" },
+		  { depth: 2, slug: "まとめ-麻雀は-もっと自分勝手に打っていい", text: "まとめ：麻雀は、もっと自分勝手に打っていい" }
 		],
 	}
 ];

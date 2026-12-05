@@ -3,7 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26",
+    "pnpm": ">=10"
   },
   "scripts": {
     "dev": "astro dev",
@@ -14,10 +15,6 @@
     "preview": "astro preview",
     "astro": "astro",
     "cms": "node ./scripts/dev-cms.mjs",
-    "cms:app": "node ./scripts/run-cms-gui.mjs",
-    "cms:app:rebuild": "cargo build --manifest-path src-tauri/Cargo.toml",
-    "cms:app:build": "node ./scripts/run-tauri.mjs build",
-    "cms:app:dev": "node ./scripts/run-tauri.mjs dev",
     "new:post": "node ./scripts/new-astro-post.mjs",
     "new:post:interactive": "node ./scripts/new-astro-post.mjs --interactive",
     "sync:post-headings": "node ./scripts/sync-astro-post-headings.mjs",
@@ -32,12 +29,10 @@
     "format:check": "prettier --check .",
     "test:cms": "node ./scripts/verify-cms-playwright.mjs"
   },
-  "packageManager": "pnpm@10.34.5",
   "dependencies": {
     "@astrojs/mdx": "^7.0.8",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@tauri-apps/api": "^2.11.1",
     "astro": "^7.4.14",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
@@ -46,8 +41,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@emnapi/runtime": "^1.11.3",
     "@eslint/js": "^10.0.1",
-    "@tauri-apps/cli": "^2.11.5",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
@@ -59,20 +54,13 @@
     "typescript-eslint": "^8.74.0",
     "wrangler": "^4.171.0"
   },
-  "allowScripts": {
-    "esbuild@0.28.1": true,
-    "esbuild@0.25.4": true,
-    "sharp@0.33.5": true,
-    "sharp@0.35.3": true,
-    "sharp@0.35.4": true,
-    "workerd@1.20260730.1": true,
-    "workerd@1.20260911.1": true
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp",
-      "workerd"
-    ]
+  "overrides": {
+    "brace-expansion": ">=5.0.12",
+    "smol-toml": ">=1.9.0",
+    "source-map-js": ">=1.2.2",
+    "fast-uri": ">=3.1.8",
+    "undici": ">=7.30.1",
+    "zod": ">=4.6.6",
+    "minimatch": ">=11.0.1"
   }
 }

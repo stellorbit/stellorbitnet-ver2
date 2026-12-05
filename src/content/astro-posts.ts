@@ -7,10 +7,53 @@ export interface AstroPostMeta {
   tags: string[];
   categories: string[];
   draft?: boolean;
+  isAiGenerated?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
 export const astroPosts: AstroPostMeta[] = [
+  {
+    slug: 'claude-migration-test',
+    title: "運用環境をAntigravityからClaudeへ移行しました",
+    description: "開発・運用環境をAntigravity（Gemini）からClaude（Claude Code）へ移行しました。変更した内容と変更していない内容、移行後の運用フローをまとめた、AI生成のテスト記事です。",
+    pubDate: new Date("2026-11-04"),
+    tags: ["Claude","Antigravity","運用","AI生成"],
+    categories: ["PC/IT"],
+		draft: true,
+    isAiGenerated: true,
+    headings: [
+      { depth: 2, slug: "intro", text: "はじめに：運用環境をClaudeへ移行しました" },
+      { depth: 2, slug: "background", text: "移行の背景" },
+      { depth: 2, slug: "what-changed", text: "変更した内容" },
+      { depth: 2, slug: "unchanged", text: "変更していないもの" },
+      { depth: 2, slug: "workflow", text: "移行後の運用フロー" },
+      { depth: 2, slug: "notice", text: "注意事項" },
+      { depth: 2, slug: "conclusion", text: "まとめ" }
+    ],
+  },
+  {
+    slug: 'nodejs-security-measures',
+    title: 'Node.jsの問題と、当サイトにおける脆弱性対策について',
+    description:
+      'Node.jsで公表されたセキュリティ上の問題（脆弱性）の概要と、当サイトおよび関連サービスで実施した4つの多層防御対策・セキュリティ監査結果について、専門用語を抑えてわかりやすく解説します。',
+    pubDate: new Date('2026-10-23T15:00:00+09:00'),
+    tags: ['Node.js', 'セキュリティ', 'Web開発', 'Cloudflare', '保守'],
+    categories: ['PC/IT'],
+    isAiGenerated: true,
+    headings: [
+      { depth: 2, slug: "intro", text: "はじめに：Webサイトを支える裏方「Node.js」で起きたこと" },
+      { depth: 2, slug: "what-is-vulnerability", text: "専門用語なしでわかる！Node.jsの脆弱性とは？" },
+      { depth: 3, slug: "why-news", text: "なぜ世界中でニュースになったのか？" },
+      { depth: 3, slug: "backdoors-and-packages", text: "「裏口」や「偽の荷物」が持ち込まれる危険性" },
+      { depth: 2, slug: "measures", text: "当サイトで実施した具体的な4つの対策" },
+      { depth: 3, slug: "measure-1", text: "1. 常に最新の安全基準へ：Node.js 26系へのアップデート" },
+      { depth: 3, slug: "measure-2", text: "2. 勝手なプログラム実行を許さない：pnpm v12の厳格な防御設定" },
+      { depth: 3, slug: "measure-3", text: "3. クラウド配信環境（Cloudflare）との連動最適化" },
+      { depth: 3, slug: "measure-4", text: "4. 運営する全3サイトでの同時セキュリティ監査と「脆弱性ゼロ」確認" },
+      { depth: 2, slug: "before-after", text: "セキュリティ対策のBefore / After" },
+      { depth: 2, slug: "conclusion", text: "まとめ：安心してサイトをご利用いただくために" }
+    ],
+  },
   {
     slug: 'win11-kb5083631-preview',
     title:
@@ -175,13 +218,12 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'x-com-deprecate',
-    title:
-      '"X（旧Twitter）の「コミュニティ機能」5月6日に廃止。後継機能としてチャット機能に「グループチャット」を追加。"',
-    description:
-      'Xのプロダクト責任者が「コミュニティの廃止」と「グループチャットの追加」をポストで発表。実質的な猶予は2週間程度。',
-    pubDate: new Date('2026-04-23'),
-    tags: ['SNS', 'X', 'Twitter'],
-    categories: ['PC/IT'],
+    title: "\"X（旧Twitter）の「コミュニティ機能」5月6日に廃止。後継機能としてチャット機能に「グループチャット」を追加。\"",
+    description: "Xのプロダクト責任者が「コミュニティの廃止」と「グループチャットの追加」をポストで発表。実質的な猶予は2週間程度。",
+    pubDate: new Date("2026-04-23"),
+    tags: ["SNS","X","Twitter"],
+    categories: ["PC/IT"],
+		draft: true,
     headings: [
       { depth: 2, slug: "intro", text: "Xのプロダクト責任者から発表された衝撃の内容。" },
       { depth: 2, slug: "nikitasaid", text: "2つの「大きな変更」" },
@@ -283,6 +325,92 @@ export const astroPosts: AstroPostMeta[] = [
 		  { depth: 3, slug: "reason-for-limit", text: "月１５時間の理由を個人的に推測してみる" },
 		  { depth: 2, slug: "neglect-of-users", text: "最後の一押し：４ヵ月にわたって繰り広げられた「ユーザー軽視」の集大成" },
 		  { depth: 2, slug: "conclusion", text: "まとめ：発売初期から今回までの所感" }
+		],
+	},
+	{
+		slug: "cloudflare-worker",
+		title: "Cloudflare Worker移行テスト記事＋格闘の記録。",
+		description: "これまでローカルでやっていた記事執筆を出先でもできるようリモートで設定しようとしたら色々地獄を見た、というテスト記事兼奮闘記。動作検証の記録です。",
+		pubDate: new Date("2026-10-08"),
+		tags: ["Cloudflare Worker"],
+		categories: ["サイト運営","雑記"],
+		draft: true,
+		headings: [
+		  { depth: 2, slug: "intro", text: "Cloudflare Workerへ移行しました。" },
+		  { depth: 2, slug: "ai任せでも大変だった移行作業", text: "AI任せでも大変だった移行作業" },
+		  { depth: 3, slug: "cloudflare-workerでの設定方法がまだ広まっていない", text: "Cloudflare Workerでの設定方法がまだ広まっていない？" }
+		],
+	},
+	{
+		slug: "pc-vs-ps5",
+		title: "【不毛な戦い】ゲーミングPC vs PS5の戦い、そもそも「比較対象」が違う。",
+		description: "またもバトルクエストSNSことXで開戦した「ゲーミングPC vs PS5」の戦い。もうええて。",
+		pubDate: new Date("2026-10-20"),
+		tags: ["PS5", "ゲーミングPC", "自作PC", "BTO"],
+		categories: ["PC/IT", "ゲーム"],
+		headings: [
+		  { depth: 2, slug: "intro", text: "不毛な戦いは観測する限り5日は続いている。" },
+		  { depth: 2, slug: "大前提-ゲーム機は-ゲームをするための機器-として特化している", text: "大前提、ゲーム機は「ゲームをするための機器」として特化している" },
+		  { depth: 3, slug: "ps5-xboxはゲームだけじゃなくそれ以外の部分もvramで動作させている", text: "PS5/Xboxはゲームだけじゃなくそれ以外の部分もVRAMで動作させている" },
+		  { depth: 2, slug: "独占タイトル-の存在-クロスプラットフォームの対応-の両輪", text: "「独占タイトル」の存在、「クロスプラットフォームの対応」の両輪" },
+		  { depth: 3, slug: "音ゲー自分語り", text: "音ゲー自分語り" },
+		  { depth: 3, slug: "クロスプラットフォームの波に例外はない", text: "クロスプラットフォームの波に例外はない" },
+		  { depth: 2, slug: "pcの利便性も勿論忘れてはいけない", text: "PCの利便性も勿論忘れてはいけない。" },
+		  { depth: 3, slug: "psやxboxだとaiで遊べない", text: "PSやXboxだとAIで遊べない" },
+		  { depth: 3, slug: "いくらクロスプラットフォームが進んだとしても-できないタイトルも勿論ある", text: "いくらクロスプラットフォームが進んだとしても、できないタイトルも勿論ある。" },
+		  { depth: 2, slug: "しかし-使う人による-ことも忘れてはいけない", text: "しかし、「使う人による」ことも忘れてはいけない。" },
+		  { depth: 3, slug: "最後にひとくち自分語り", text: "最後にひとくち自分語り" }
+		],
+	},
+	{
+		slug: "chordlaunchpad-rebuild",
+		title: "【お知らせ】現在、ChordLaunchpadの後継アプリを作成中です。",
+		description: "現在、GitHub及びMicrosoftストアにて公開中の音楽制作支援ツール「ChordLaunchpad」について、不具合や使いにくさ、実行の遅さなどが出ていました。そのため、C#/WinUI3からC++をベースに作り直すことにしました。",
+		pubDate: new Date("2026-11-04"),
+		tags: ["ChordLaunchpad","ChordLaunch"],
+		categories: ["自作ツール","ChordLaunch"],
+		headings: [],
+	},
+	{
+		slug: "holojang-initial-impression",
+		title: "【レビュー】「ホロじゃん」は色々なゲームのいいとこ取り。ただし課題は山ほどある。",
+		description: "「ホロじゃん」こと「ホロライブ麻雀」の初日レビュー。雀魂や麻雀一番街、ほか麻雀ゲームから様々な利点を取り、更に動きや機能を洗練させた麻雀ゲームという印象。",
+		pubDate: new Date("2026-11-25"),
+		tags: ["ホロじゃん","雀魂","麻雀一番街","天鳳","MJ"],
+		categories: ["ゲーム","レビュー","麻雀"],
+		headings: [
+		  { depth: 2, slug: "intro", text: "前から期待していた「ホロじゃん」、自身の誕生日についにリリース。" },
+		  { depth: 2, slug: "self-ip", text: "他社ゲームとのコラボを経て、自社IPでリリースする凄さ。" },
+		  { depth: 2, slug: "game-tempo", text: "全てのゲームのいいとこ取りにプラスアルファな対局テンポとアシスト" },
+		  { depth: 3, slug: "assist", text: "アシスト機能の代表例" },
+		  { depth: 3, slug: "setting", text: "設定項目" },
+		  { depth: 2, slug: "new-title", text: "新規タイトルゆえまだ課題は残る" },
+		  { depth: 3, slug: "voice", text: "ホロメンのボイスの頻度調整・ボイス追加" },
+		  { depth: 3, slug: "osusume", text: "オススメ表示・役候補アシストの「甘さ」" },
+		  { depth: 3, slug: "点数移動時の何らかの表示が欲しい", text: "点数移動時の何らかの表示が欲しい" },
+		  { depth: 2, slug: "matome", text: "まとめ：多分初期から盛り上がった史上初の麻雀ゲーム。これからに期待。" },
+		  { depth: 3, slug: "初心者の方におすすめの遊び方", text: "初心者の方におすすめの遊び方" }
+		],
+	},
+	{
+		slug: "mahjong-is-selfish",
+		title: "麻雀は、もっと自分勝手に打っていい",
+		description: "麻雀である程度のランクまで行ったけど、そこから伸びない・・・その原因は、「他人を気にしすぎる」ことかもしれません。もっと自分勝手に打っていいと個人的には思います。",
+		pubDate: new Date("2026-12-04"),
+		tags: [],
+		categories: ["麻雀","コラム"],
+		headings: [
+		  { depth: 2, slug: "intro", text: "杞憂民になってない？" },
+		  { depth: 2, slug: "selfish", text: "元々麻雀は「自分本位」で考えるゲームである" },
+		  { depth: 3, slug: "myself", text: "自分が先制の場合" },
+		  { depth: 3, slug: "other", text: "自分が後手を踏んだ場合" },
+		  { depth: 3, slug: "question", text: "ここでクエスチョン" },
+		  { depth: 3, slug: "点数状況-も自分のためのもの", text: "「点数状況」も自分のためのもの" },
+		  { depth: 2, slug: "case2", text: "他人の動きを見るケース" },
+		  { depth: 3, slug: "reach", text: "リーチ・染め手・「321の鳴き」" },
+		  { depth: 3, slug: "tobi", text: "自分が3位で、飛びそうな人がいるとき" },
+		  { depth: 2, slug: "まとめ-麻雀は-もっと自分勝手に打っていい", text: "まとめ：麻雀は、もっと自分勝手に打っていい" },
+		  { depth: 3, slug: "最後に宣伝", text: "最後に宣伝" }
 		],
 	}
 ];

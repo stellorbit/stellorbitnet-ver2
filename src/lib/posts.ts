@@ -1,5 +1,17 @@
-import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { astroPosts } from '../content/astro-posts';
+
+const thumbnailModules = import.meta.glob<ImageMetadata>('../assets/post-thumbnails/*.webp', {
+  eager: true,
+  import: 'default',
+});
+
+const thumbnailBySlug = new Map<string, ImageMetadata>(
+  Object.entries(thumbnailModules).map(([path, image]) => [
+    path.split('/').pop()!.replace(/\.webp$/, ''),
+    image,
+  ]),
+);
 
 export interface ListedPost {
   slug: string;
@@ -9,23 +21,14 @@ export interface ListedPost {
   updatedDate?: Date;
   tags: string[];
   categories: string[];
+  primaryCategory?: string;
   link: string;
+  isAiGenerated?: boolean;
+  thumbnail?: ImageMetadata;
 }
 
 export async function getListedPosts(): Promise<ListedPost[]> {
-  const mdxPosts = await getCollection('blog', ({ data }) => !data.draft);
-  const normalizedMdxPosts = mdxPosts.map((post) => ({
-    slug: post.id,
-    title: post.data.title,
-    description: post.data.description,
-    pubDate: post.data.pubDate,
-    updatedDate: post.data.updatedDate,
-    tags: post.data.tags,
-    categories: post.data.categories,
-    link: `/posts/${post.id}/`,
-  }));
-
-  const normalizedAstroPosts = astroPosts
+  return astroPosts
     .filter((post) => !post.draft)
     .map((post) => ({
       slug: post.slug,
@@ -35,10 +38,10 @@ export async function getListedPosts(): Promise<ListedPost[]> {
       updatedDate: post.updatedDate,
       tags: post.tags,
       categories: post.categories,
+      primaryCategory: post.categories[0],
       link: `/posts/${post.slug}/`,
-    }));
-
-  return [...normalizedMdxPosts, ...normalizedAstroPosts].sort(
-    (a, b) => b.pubDate.valueOf() - a.pubDate.valueOf()
-  );
+      isAiGenerated: post.isAiGenerated ?? false,
+      thumbnail: thumbnailBySlug.get(post.slug),
+    }))
+    .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 }

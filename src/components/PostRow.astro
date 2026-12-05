@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { ListedPost } from '../lib/posts';
+
+interface Props {
+	post: ListedPost;
+	variant?: 'full' | 'compact';
+	maxTags?: number;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const { post, variant = 'full', maxTags, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const isCompact = variant === 'compact';
+const thumbWidth = isCompact ? 240 : 480;
+const thumbHeight = isCompact ? 135 : 270;
+const tags = maxTags ? post.tags.slice(0, maxTags) : post.tags;
+---
+
+<a class:list={['post-row', { 'post-row--compact': isCompact }]} href={post.link}>
+	{post.thumbnail ? (
+		<Image class="post-row__thumb" src={post.thumbnail} width={thumbWidth} height={thumbHeight} alt="" />
+	) : (
+		<div class="post-row__thumb-placeholder" aria-hidden="true"></div>
+	)}
+	<div class="post-row__body">
+		{!isCompact && post.primaryCategory && <p class="post-row__cat">{post.primaryCategory}</p>}
+		{
+			isCompact ? (
+				<>
+					<Heading class="post-row__title">{post.title}</Heading>
+					<div class="card-meta-row">
+						<p class="card-meta">{post.pubDate.toLocaleDateString('ja-JP')}</p>
+					</div>
+				</>
+			) : (
+				<>
+					<div class="card-meta-row">
+						<p class="card-meta">{post.pubDate.toLocaleDateString('ja-JP')}</p>
+						{post.isAiGenerated && <span class="badge-ai">AI生成</span>}
+					</div>
+					<Heading class="post-row__title">{post.title}</Heading>
+					<p class="post-row__desc">{post.description}</p>
+					{tags.length > 0 && (
+						<ul class="tag-list">
+							{tags.map((tag) => <li>{tag}</li>)}
+						</ul>
+					)}
+				</>
+			)
+		}
+	</div>
+</a>

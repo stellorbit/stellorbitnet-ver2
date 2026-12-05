@@ -1,4 +1,5 @@
 ---
+import PostRow from '../../components/PostRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getListedPosts } from '../../lib/posts';
 
@@ -16,18 +17,7 @@ const posts = await getListedPosts();
 				</p>
 			</div>
 			<div class="post-list">
-				{posts.map((post) => (
-					<a class="post-card" href={post.link}>
-						<p class="card-meta">{post.pubDate.toLocaleDateString('ja-JP')}</p>
-						<h2>{post.title}</h2>
-						<p>{post.description}</p>
-						{post.tags.length > 0 && (
-							<ul class="tag-list">
-								{post.tags.map((tag) => <li>{tag}</li>)}
-							</ul>
-						)}
-					</a>
-				))}
+				{posts.map((post) => <PostRow post={post} headingLevel="h2" />)}
 			</div>
 		</section>
 	</div>

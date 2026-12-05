@@ -7,7 +7,10 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import GiscusComments from '../components/GiscusComments.astro';
 import Header from '../components/Header.astro';
+import PostRow from '../components/PostRow.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import { SITE_TITLE } from '../consts';
+import { getListedPosts } from '../lib/posts';
 
 interface Props {
   title: string;
@@ -16,21 +19,99 @@ interface Props {
   updatedDate?: Date;
   heroImage?: ImageMetadata;
   headings?: { depth: number; slug: string; text: string }[];
+  isAiGenerated?: boolean;
 }
 
 const {
   title,
-  description,
+  description = '',
   pubDate,
   updatedDate,
   heroImage,
   headings = [],
+  isAiGenerated = false,
 } = Astro.props;
+
+const currentSlug = Astro.url.pathname.replace(/^\/posts\//, '').replace(/\/$/, '');
+const allPosts = await getListedPosts();
+const currentPost = allPosts.find((post) => post.slug === currentSlug);
+const primaryCategory = currentPost?.primaryCategory;
+const relatedPosts = primaryCategory
+  ? allPosts
+      .filter((post) => post.slug !== currentSlug && post.primaryCategory === primaryCategory)
+      .slice(0, 3)
+  : [];
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const heroImageURL = heroImage ? new URL(heroImage.src, Astro.site).href : undefined;
+
+// JSON-LD: BlogPosting
+const blogPostingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalURL.href,
+  },
+  ...(heroImageURL ? { image: [heroImageURL] } : {}),
+  author: {
+    '@type': 'Person',
+    name: 'ことねP',
+    url: new URL('/about/', Astro.site).href,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+    url: Astro.site?.href ?? 'https://stellorbit.net',
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/favicon.svg', Astro.site).href,
+    },
+  },
+};
+
+// JSON-LD: BreadcrumbList
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: Astro.site?.href ?? 'https://stellorbit.net',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: '記事一覧',
+      item: new URL('/posts/', Astro.site).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: title,
+      item: canonicalURL.href,
+    },
+  ],
+};
 ---
 
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ja">
   <head>
-    <BaseHead title={title} description={description ?? ''} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={heroImage}
+      article={{ pubDate, updatedDate }}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </head>
 
   <body>
@@ -40,7 +121,7 @@ const {
         <div class="hero-image">
           {
             heroImage && (
-              <Image width={1020} height={510} src={heroImage} alt="" />
+              <Image width={1020} height={510} src={heroImage} alt={title} priority />
             )
           }
         </div>
@@ -55,7 +136,9 @@ const {
                   </div>
                 )
               }
+              {isAiGenerated && <span class="badge-ai">AI生成記事</span>}
             </div>
+            {primaryCategory && <p class="post-row__cat">{primaryCategory}</p>}
             <h1>{title}</h1>
             <p>{description}</p>
           </div>
@@ -64,6 +147,18 @@ const {
             <slot />
           </div>
           <ArticleShareBar title={title} url={Astro.url.href} />
+          {
+            relatedPosts.length > 0 && (
+              <section class="related-posts" aria-labelledby="related-posts-title">
+                <h2 id="related-posts-title" class="related-posts__title">関連記事</h2>
+                <div class="post-list">
+                  {relatedPosts.map((post) => (
+                    <PostRow post={post} variant="compact" />
+                  ))}
+                </div>
+              </section>
+            )
+          }
           <GiscusComments />
         </div>
       </article>

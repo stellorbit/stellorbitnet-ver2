@@ -27,9 +27,18 @@ pnpm-debug.log*
 scripts/dev-cms.*
 scripts/screenshots/
 
+# wsl migration scripts & docs
+scripts/sync-to-wsl.ps1
+scripts/wsl-run.ps1
+docs/wsl3_migration_plan.md
+C:/
 
-# local-only artifacts (backups, diff logs, stray user-profile mirror, tool dumps)
+
+
+
+# backups
 *.old
+.backups/
 *.diff.log
 /C*/
 tree.txt

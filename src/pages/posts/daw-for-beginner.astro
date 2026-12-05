@@ -2,6 +2,7 @@
 import ArticleBody from '../../articles/daw-for-beginner.astro';
 import { getAstroPost } from '../../content/astro-posts';
 import BlogPost from '../../layouts/BlogPost.astro';
+import thumbnail from '../../assets/post-thumbnails/daw-for-beginner.webp';
 
 const post = getAstroPost('daw-for-beginner');
 
@@ -16,6 +17,7 @@ if (!post) {
 	pubDate={post.pubDate}
 	updatedDate={post.updatedDate}
 	headings={post.headings}
+	heroImage={thumbnail}
 >
 	<ArticleBody />
 </BlogPost>

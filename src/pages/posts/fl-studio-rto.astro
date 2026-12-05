@@ -2,6 +2,7 @@
 import ArticleBody from '../../articles/fl-studio-rto.astro';
 import { getAstroPost } from '../../content/astro-posts';
 import BlogPost from '../../layouts/BlogPost.astro';
+import thumbnail from '../../assets/post-thumbnails/fl-studio-rto.webp';
 
 const post = getAstroPost('fl-studio-rto');
 
@@ -16,6 +17,7 @@ if (!post) {
 	pubDate={post.pubDate}
 	updatedDate={post.updatedDate}
 	headings={post.headings}
+	heroImage={thumbnail}
 >
 	<ArticleBody />
 </BlogPost>

@@ -38,6 +38,12 @@ function quote(value) {
   return JSON.stringify(value);
 }
 
+// .astro のテンプレートに入れる文字列は、タグ・式として解釈されないようにエスケープする
+function escapeForAstro(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;' };
+  return String(value).replace(/[&<>{}]/g, (ch) => entities[ch]);
+}
+
 function formatArray(values) {
   return `[${values.map(quote).join(', ')}]`;
 }
@@ -135,7 +141,7 @@ function makeMetaEntry({
 function makeArticle({ slug, title }) {
   return `<h2 id="intro">本文</h2>
 
-<p>${title} の本文を書き始めます。</p>
+<p>${escapeForAstro(title)} の本文を書き始めます。</p>
 
 <!-- 画像は public/images/posts/${slug}/ に置き、post-image スニペットで挿入します。 -->
 `;

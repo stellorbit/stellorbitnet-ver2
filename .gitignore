@@ -39,3 +39,9 @@ C:/
 # backups
 *.old
 .backups/
+*.diff.log
+/C*/
+tree.txt
+.editor-backups/
+_pgbackup/
+_pginfo/

@@ -27,3 +27,12 @@ pnpm-debug.log*
 scripts/dev-cms.*
 scripts/screenshots/
 
+
+# local-only artifacts (backups, diff logs, stray user-profile mirror, tool dumps)
+*.old
+*.diff.log
+/C*/
+tree.txt
+.editor-backups/
+_pgbackup/
+_pginfo/

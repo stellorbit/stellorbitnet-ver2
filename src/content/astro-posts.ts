@@ -420,7 +420,6 @@ export const astroPosts: AstroPostMeta[] = [
 		pubDate: new Date("2026-12-10"),
 		tags: ["CIO","ホロじゃん"],
 		categories: ["体験談","雑記"],
-		draft: true,
 		headings: [
 		  { depth: 2, slug: "intro", text: "今回遭遇した事案で改めてわかった、「ユーザーの声を届ける」大事さ" },
 		  { depth: 2, slug: "section2", text: "ホロじゃんの事例 ～ 小さな不具合から、大きな願望まで。" },

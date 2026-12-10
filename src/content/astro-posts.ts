@@ -415,11 +415,11 @@ export const astroPosts: AstroPostMeta[] = [
 	},
 	{
 		slug: "post-20261210-emit",
-		title: "【製品不良体験談】愚痴るだけじゃダメ。ちゃんと声を届けないと伝わらない。",
+		title: "【体験談】愚痴るだけじゃダメ。ちゃんと声を届けないと伝わらない。",
 		description: "製品の不具合、ソフトのバグから食料品の違和感・・・それらをいくらSNSで愚痴ったところで、ちゃんと声は届きませんよというお話を実体験を交えてお送りします。",
 		pubDate: new Date("2026-12-10"),
-		tags: ["CIO", "ホロじゃん"],
-		categories: ["体験談", "雑記"],
+		tags: ["CIO","ホロじゃん"],
+		categories: ["体験談","雑記"],
 		draft: true,
 		headings: [
 		  { depth: 2, slug: "intro", text: "本文" }

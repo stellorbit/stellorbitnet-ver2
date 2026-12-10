@@ -1,0 +1,24 @@
+---
+import ArticleBody from '../../articles/post-20261210-emit.astro';
+import thumbnail from '../../assets/post-thumbnails/post-20261210-emit.webp';
+import { getAstroPost } from '../../content/astro-posts';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+const post = getAstroPost('post-20261210-emit');
+
+if (!post) {
+	throw new Error('Astro post metadata not found: post-20261210-emit');
+}
+---
+
+<BlogPost
+	title={post.title}
+	description={post.description}
+	pubDate={post.pubDate}
+	updatedDate={post.updatedDate}
+	heroImage={thumbnail}
+	headings={post.headings}
+	isAiGenerated={post.isAiGenerated}
+>
+	<ArticleBody />
+</BlogPost>

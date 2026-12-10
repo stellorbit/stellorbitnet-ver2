@@ -422,7 +422,17 @@ export const astroPosts: AstroPostMeta[] = [
 		categories: ["体験談","雑記"],
 		draft: true,
 		headings: [
-		  { depth: 2, slug: "intro", text: "本文" }
+		  { depth: 2, slug: "intro", text: "今回遭遇した事案で改めてわかった、「ユーザーの声を届ける」大事さ" },
+		  { depth: 2, slug: "section2", text: "ホロじゃんの事例 ～ 小さな不具合から、大きな願望まで。" },
+		  { depth: 3, slug: "section2-1", text: "不具合修正" },
+		  { depth: 3, slug: "section2-2", text: "牌譜のファイル出力の公式対応の要望" },
+		  { depth: 3, slug: "section2-3", text: "ゲーム性に関する要望" },
+		  { depth: 3, slug: "section2-4", text: "自動スタンプ機能・場代の重さの是正" },
+		  { depth: 3, slug: "section2-5", text: "これらの要望に対してまさかの返答" },
+		  { depth: 2, slug: "section3", text: "CIOモバイルバッテリーの事例 ～ Amazonでの返品よりも選んで良かった対応" },
+		  { depth: 3, slug: "section3-1", text: "先代モバイルバッテリーの充電不良に悩まされ続けた" },
+		  { depth: 3, slug: "section3-2", text: "半個体バッテリーを購入して開封、そしてある問題を発見" },
+		  { depth: 2, slug: "section4", text: "まとめ：大事なことはきちんと伝えよう" }
 		],
 	}
 ];

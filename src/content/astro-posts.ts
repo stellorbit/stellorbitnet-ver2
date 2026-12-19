@@ -438,7 +438,7 @@ export const astroPosts: AstroPostMeta[] = [
 		slug: "mahjong-is-luck",
 		title: "【コラム】麻雀は結局運ゲーですよって話",
 		description: "麻雀における「運」と「実力」の比率は、自分は7割くらいが運だと思っています。なぜ世界最強が「あっち向いてホイよりクソゲー」と言うのか、点棒の奪い合いというゲーム性とメンタル面から真面目に考えます。",
-		pubDate: new Date("2026-11-19"),
+		pubDate: new Date("2026-12-19"),
 		tags: ["麻雀","Mリーグ","雀魂","天鳳","麻雀一番街"],
 		categories: ["麻雀","コラム"],
 		headings: [

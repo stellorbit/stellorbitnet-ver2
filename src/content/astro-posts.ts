@@ -433,6 +433,25 @@ export const astroPosts: AstroPostMeta[] = [
 		  { depth: 3, slug: "section3-2", text: "半個体バッテリーを購入して開封、そしてある問題を発見" },
 		  { depth: 2, slug: "section4", text: "まとめ：大事なことはきちんと伝えよう" }
 		],
+	},
+	{
+		slug: "mahjong-is-luck",
+		title: "【コラム】麻雀は結局運ゲーですよって話",
+		description: "麻雀における「運」と「実力」の比率は、自分は7割くらいが運だと思っています。なぜ世界最強が「あっち向いてホイよりクソゲー」と言うのか、点棒の奪い合いというゲーム性とメンタル面から真面目に考えます。",
+		pubDate: new Date("2024-06-04"),
+		tags: ["麻雀", "Mリーグ", "雀魂", "天鳳", "麻雀一番街"],
+		categories: ["麻雀", "コラム"],
+		draft: true,
+		headings: [
+		  { depth: 2, slug: "four-players", text: "「４人で点棒を奪い合う」というゲーム性" },
+		  { depth: 2, slug: "skill-and-tiles", text: "腕と配牌・ツモは比例しない" },
+		  { depth: 2, slug: "mental", text: "少しメンタル面のお話を" },
+		  { depth: 3, slug: "tilt", text: "「舐め打ち」によるティルト" },
+		  { depth: 3, slug: "unlucky-belief", text: "最近自分が陥っているもの「不運であるという思い込み」" },
+		  { depth: 3, slug: "negativity-bias", text: "「トップの嬉しさよりラスの悲しさ悔しさのほうがデカいやつ」の名前" },
+		  { depth: 3, slug: "nagare", text: "「流れ論」にも同じようなものがある" },
+		  { depth: 2, slug: "take-a-break", text: "不運が続いたら一旦休もう" }
+		],
 	}
 ];
 

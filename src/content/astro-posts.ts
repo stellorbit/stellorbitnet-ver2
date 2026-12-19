@@ -441,7 +441,6 @@ export const astroPosts: AstroPostMeta[] = [
 		pubDate: new Date("2026-11-19"),
 		tags: ["麻雀","Mリーグ","雀魂","天鳳","麻雀一番街"],
 		categories: ["麻雀","コラム"],
-		draft: true,
 		headings: [
 		  { depth: 2, slug: "four-players", text: "「４人で点棒を奪い合う」というゲーム性。奪うか、奪われるか" },
 		  { depth: 2, slug: "skill-and-tiles", text: "腕と配牌・ツモは比例しない" },

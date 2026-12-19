@@ -443,14 +443,15 @@ export const astroPosts: AstroPostMeta[] = [
 		categories: ["麻雀","コラム"],
 		draft: true,
 		headings: [
-		  { depth: 2, slug: "four-players", text: "「４人で点棒を奪い合う」というゲーム性" },
+		  { depth: 2, slug: "four-players", text: "「４人で点棒を奪い合う」というゲーム性。奪うか、奪われるか" },
 		  { depth: 2, slug: "skill-and-tiles", text: "腕と配牌・ツモは比例しない" },
 		  { depth: 2, slug: "mental", text: "少しメンタル面のお話を" },
 		  { depth: 3, slug: "tilt", text: "「舐め打ち」によるティルト" },
-		  { depth: 3, slug: "unlucky-belief", text: "最近自分が陥っているもの「不運であるという思い込み」" },
+		  { depth: 3, slug: "unlucky-belief", text: "「不運であるという思い込み」のエピソード" },
 		  { depth: 3, slug: "negativity-bias", text: "「トップの嬉しさよりラスの悲しさ悔しさのほうがデカいやつ」の名前" },
 		  { depth: 3, slug: "nagare", text: "「流れ論」にも同じようなものがある" },
-		  { depth: 2, slug: "take-a-break", text: "不運が続いたら一旦休もう" }
+		  { depth: 2, slug: "take-a-break", text: "不運が続いたら一旦休もう" },
+		  { depth: 2, slug: "section5", text: "まとめ：麻雀って特殊なゲームなんです。" }
 		],
 	}
 ];

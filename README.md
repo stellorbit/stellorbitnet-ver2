@@ -52,6 +52,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `pnpm run cms`            | Starts browser-based CMS at `localhost:8322`     |
 
+## TypeScript 7 と 6 の併存
+
+- `tsc`（`pnpm run typecheck`）は TypeScript 7（`@typescript/native`）。対象は `.ts` ファイル。
+- `typescript` という名前には TypeScript 6 互換パッケージ（`@typescript/typescript6`）を割り当てている。`astro check` と ESLint はこの API を使い、`.astro` の型検査は `pnpm run check` が担う。
+- `typescript-eslint` と `@astrojs/check` の peer 指定が TypeScript 7 に対応したら、別名をやめて `typescript` を 7 に一本化する。
+
 ## Credit
 
 This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).

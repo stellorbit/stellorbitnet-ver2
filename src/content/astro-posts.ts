@@ -387,9 +387,9 @@ export const astroPosts: AstroPostMeta[] = [
 		  { depth: 2, slug: "new-title", text: "新規タイトルゆえまだ課題は残る" },
 		  { depth: 3, slug: "voice", text: "ホロメンのボイスの頻度調整・ボイス追加" },
 		  { depth: 3, slug: "osusume", text: "オススメ表示・役候補アシストの「甘さ」" },
-		  { depth: 3, slug: "点数移動時の何らかの表示が欲しい", text: "点数移動時の何らかの表示が欲しい" },
+		  { depth: 3, slug: "point", text: "点数移動時の何らかの表示が欲しい" },
 		  { depth: 2, slug: "matome", text: "まとめ：多分初期から盛り上がった史上初の麻雀ゲーム。これからに期待。" },
-		  { depth: 3, slug: "初心者の方におすすめの遊び方", text: "初心者の方におすすめの遊び方" }
+		  { depth: 3, slug: "sug-for-beginner", text: "初心者の方におすすめの遊び方" }
 		],
 	},
 	{

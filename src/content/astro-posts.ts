@@ -373,9 +373,9 @@ export const astroPosts: AstroPostMeta[] = [
 	},
 	{
 		slug: "holojang-initial-impression",
-		title: "【レビュー】「ホロじゃん」は色々なゲームのいいとこ取り。ただし課題は山ほどある。",
+		title: "【1ヶ月レビュー】「ホロじゃん」は初心者にも経験者にも良い。課題はあるけどね。",
 		description: "「ホロじゃん」こと「ホロライブ麻雀」の初日レビュー。雀魂や麻雀一番街、ほか麻雀ゲームから様々な利点を取り、更に動きや機能を洗練させた麻雀ゲームという印象。",
-		pubDate: new Date("2026-11-25"),
+		pubDate: new Date("2026-12-25"),
 		tags: ["ホロじゃん","雀魂","麻雀一番街","天鳳","MJ"],
 		categories: ["ゲーム","レビュー","麻雀"],
 		headings: [

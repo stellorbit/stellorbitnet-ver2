@@ -56,13 +56,12 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'win11-kb5083631-preview',
-    title:
-      '【Windows11 リリースプレビュー】大幅な動作改善・機能強化を含む「KB5083631」リリース。Windowsの品質改善が早くも動き出す？',
-    description:
-      'Windows Insider Program参加者を対象に、「KB5083631」がリリース。エクスプローラー・設定ウィンドウ・FAT32の容量制限緩和など、幅広い改善と強化が盛り込まれている。',
-    pubDate: new Date('2026-04-23'),
-    tags: ['Windows', 'Windows11', 'Microsoft', 'Windows Update', 'PC'],
-    categories: ['PC/IT'],
+    title: "【Windows11 リリースプレビュー】大幅な動作改善・機能強化を含む「KB5083631」リリース。Windowsの品質改善が早くも動き出す？",
+    description: "Windows Insider Program参加者を対象に、「KB5083631」がリリース。エクスプローラー・設定ウィンドウ・FAT32の容量制限緩和など、幅広い改善と強化が盛り込まれている。",
+    pubDate: new Date("2026-04-23"),
+    tags: ["Windows","Windows11","Microsoft","Windows Update","PC"],
+    categories: ["PC/IT"],
+		draft: true,
     headings: [
       { depth: 2, slug: "windows11-quality-improvement-kb5083631-release", text: "Windows11の品質改善が早くも動き出す？「KB5083631」リリース" },
       { depth: 2, slug: "preview-update-installation-and-notes", text: "プレビュー更新の取得方法と注意事項" },

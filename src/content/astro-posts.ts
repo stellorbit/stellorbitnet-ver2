@@ -33,12 +33,12 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'nodejs-security-measures',
-    title: 'Node.jsの問題と、当サイトにおける脆弱性対策について',
-    description:
-      'Node.jsで公表されたセキュリティ上の問題（脆弱性）の概要と、当サイトおよび関連サービスで実施した4つの多層防御対策・セキュリティ監査結果について、専門用語を抑えてわかりやすく解説します。',
-    pubDate: new Date('2026-10-23T15:00:00+09:00'),
-    tags: ['Node.js', 'セキュリティ', 'Web開発', 'Cloudflare', '保守'],
-    categories: ['PC/IT'],
+    title: "Node.jsの問題と、当サイトにおける脆弱性対策について",
+    description: "Node.jsで公表されたセキュリティ上の問題（脆弱性）の概要と、当サイトおよび関連サービスで実施した4つの多層防御対策・セキュリティ監査結果について、専門用語を抑えてわかりやすく解説します。",
+    pubDate: new Date("2026-10-23"),
+    tags: ["Node.js","セキュリティ","Web開発","Cloudflare","保守"],
+    categories: ["PC/IT"],
+		draft: true,
     isAiGenerated: true,
     headings: [
       { depth: 2, slug: "intro", text: "はじめに：Webサイトを支える裏方「Node.js」で起きたこと" },

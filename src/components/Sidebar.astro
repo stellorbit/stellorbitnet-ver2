@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import { getListedPosts } from '../lib/posts';
+import { getTerms, termUrl } from '../lib/taxonomy';
+
+const RECENT_POST_COUNT = 5;
+const TAG_COUNT = 20;
+
+const posts = await getListedPosts();
+const recentPosts = posts.slice(0, RECENT_POST_COUNT);
+const categories = getTerms(posts, 'category');
+const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
+---
+
+<aside class="sidebar" aria-label="サイドバー">
+	<section class="widget">
+		<h2 class="widget__title">プロフィール</h2>
+		<p class="widget__name">ひうが a.k.a. 猛攻型ことねP</p>
+		<p class="widget__text">PC、制作環境、Webまわりを実体験ベースで記録しています。</p>
+		<a href="/about/">このサイトについて</a>
+	</section>
+
+	<section class="widget">
+		<h2 class="widget__title">新着記事</h2>
+		<ul class="widget__recent">
+			{
+				recentPosts.map((post) => (
+					<li>
+						<a href={post.link}>
+							{post.thumbnail ? (
+								<Image src={post.thumbnail} width={192} height={108} alt="" />
+							) : (
+								<span class="widget__thumb-placeholder" aria-hidden="true" />
+							)}
+							<span>{post.title}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="widget">
+		<h2 class="widget__title">カテゴリ</h2>
+		<ul class="widget__categories">
+			{
+				categories.map((term) => (
+					<li>
+						<a href={termUrl('category', term.name)}>
+							<span>{term.name}</span>
+							<span class="widget__count">{term.posts.length}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="widget">
+		<h2 class="widget__title">タグ</h2>
+		<ul class="widget__tags">
+			{
+				tags.map((term) => (
+					<li>
+						<a href={termUrl('tag', term.name)}>{term.name}</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</aside>
+
+<style>
+	.sidebar {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		min-width: 0;
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+	.widget {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		padding: 1rem;
+	}
+	.widget__title {
+		margin: 0 0 0.75rem;
+		padding: 0.45rem 0.75rem;
+		background: var(--main);
+		color: #ffffff;
+		border-radius: 4px;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.widget ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.widget__name {
+		margin: 0 0 0.35rem;
+		font-weight: 700;
+		color: var(--ink-strong);
+	}
+	.widget__text {
+		margin: 0 0 0.5rem;
+	}
+	.widget__recent li + li,
+	.widget__categories li + li {
+		border-top: 1px solid var(--line);
+	}
+	.widget__recent a {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: 0.65rem;
+		align-items: center;
+		padding: 0.55rem 0;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.widget__recent img,
+	.widget__thumb-placeholder {
+		display: block;
+		width: 96px;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 4px;
+	}
+	.widget__thumb-placeholder {
+		background: var(--soft);
+	}
+	.widget__categories a {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.45rem 0.25rem;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.widget__recent a:hover,
+	.widget__categories a:hover {
+		background: var(--soft);
+		color: var(--main);
+	}
+	.widget__count {
+		color: var(--muted);
+	}
+	.widget__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.widget__tags a {
+		display: block;
+		padding: 0.2rem 0.6rem;
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.widget__tags a:hover {
+		border-color: var(--main);
+		background: var(--soft);
+	}
+</style>

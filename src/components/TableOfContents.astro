@@ -27,16 +27,18 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= 3);
 
 <style>
   .toc {
-    border: 1px solid var(--border, #e5e7eb);
-    border-radius: 0.5rem;
+    border: 2px solid var(--main);
+    border-radius: 6px;
     padding: 1rem 1.25rem;
     margin-bottom: 2rem;
-    background: var(--color-surface, #f9f8f5);
+    background: var(--paper);
   }
 
   .toc-title {
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--main);
+    text-align: center;
+    margin: 0 0 0.5rem;
   }
 
   .toc-list {
@@ -50,12 +52,12 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= 3);
 
   .toc-item a {
     text-decoration: none;
-    color: var(--color-text-muted, #6b7280);
+    color: var(--ink);
     font-size: 0.9rem;
   }
 
   .toc-item a:hover {
-    color: var(--color-primary, #01696f);
+    color: var(--link);
     text-decoration: underline;
   }
 

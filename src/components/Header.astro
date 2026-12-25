@@ -4,62 +4,59 @@ import HeaderLink from './HeaderLink.astro';
 ---
 
 <header>
-	<nav class="shell">
-		<div class="brand">
-			<p class="brand__eyebrow">STELLORBIT.NET</p>
-			<h2><a href="/">{SITE_TITLE}</a></h2>
-		</div>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/tools">Tools</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-			<HeaderLink href="/contact">Contact</HeaderLink>
-			<HeaderLink href="/privacy-policy">Policy</HeaderLink>
-		</div>
-	</nav>
+	<div class="shell">
+		<p class="brand"><a href="/">{SITE_TITLE}</a></p>
+		<p class="brand__sub">STELLORBIT.NET</p>
+	</div>
 </header>
+<nav class="global-nav" aria-label="メインメニュー">
+	<div class="shell global-nav__list">
+		<HeaderLink href="/">ホーム</HeaderLink>
+		<HeaderLink href="/about">このサイトについて</HeaderLink>
+		<HeaderLink href="/contact">お問い合わせ</HeaderLink>
+		<HeaderLink href="/privacy-policy">プライバシーポリシー</HeaderLink>
+	</div>
+</nav>
 <style>
 	header {
+		background: var(--main);
+		color: #ffffff;
+		padding: 1.1rem 0;
+	}
+	.brand {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.brand a,
+	.brand a:hover {
+		color: #ffffff;
+		text-decoration: none;
+	}
+	.brand__sub {
+		margin: 0;
+		font-size: 0.7rem;
+		letter-spacing: 0.24em;
+		line-height: 1.6;
+	}
+	.global-nav {
 		position: sticky;
 		top: 0;
 		z-index: 20;
-		backdrop-filter: blur(18px);
-		background: rgba(252, 248, 242, 0.88);
-		border-bottom: 1px solid var(--line);
+		background: var(--paper);
+		border-bottom: 3px solid var(--accent);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1.2rem;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-		color: var(--ink-strong);
-	}
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-top: 1rem;
-		padding-bottom: 1rem;
-	}
-	.brand__eyebrow {
-		margin: 0 0 0.25rem;
-		font-size: 0.68rem;
-		letter-spacing: 0.24em;
-		color: var(--muted);
-	}
-	.internal-links {
+	.global-nav__list {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.35rem;
 	}
 	@media (max-width: 720px) {
-		nav {
-			align-items: start;
-			flex-direction: column;
+		.global-nav {
+			position: static;
+		}
+		.global-nav__list {
+			justify-content: center;
 		}
 	}
 </style>

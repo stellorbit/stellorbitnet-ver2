@@ -10,6 +10,7 @@ export interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata | string;
+	noindex?: boolean;
 	article?: {
 		pubDate?: Date;
 		updatedDate?: Date;
@@ -18,7 +19,7 @@ export interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, article } = Astro.props;
+const { title, description, image = FallbackImage, article, noindex = false } = Astro.props;
 
 const imageSrc = typeof image === 'string' ? image : (image?.src ?? FallbackImage.src);
 const imageURL = new URL(imageSrc, Astro.site);
@@ -30,7 +31,7 @@ const isArticle = Boolean(article);
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="google-site-verification" content="I36ksOcXigUx1O3E8pUMmYqFbVJNEJ2Prt9HTja92vY" />
 <meta name="google-adsense-account" content="ca-pub-5774064280439989" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />

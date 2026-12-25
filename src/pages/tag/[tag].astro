@@ -1,0 +1,35 @@
+---
+import PostRow from '../../components/PostRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getListedPosts } from '../../lib/posts';
+import { getTerms, isIndexableTerm } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+	return getTerms(await getListedPosts(), 'tag').map((term) => ({
+		params: { tag: term.slug },
+		props: { term },
+	}));
+}
+
+const { term } = Astro.props;
+const count = term.posts.length;
+---
+
+<BaseLayout
+	title={`#${term.name}の記事`}
+	description={`タグ「${term.name}」の記事一覧（${count}件）。`}
+	noindex={!isIndexableTerm('tag', count)}
+	breadcrumbs={[{ label: `#${term.name}` }]}
+>
+	<div class="shell">
+		<section class="content-panel">
+			<div class="page-heading">
+				<h1>タグ: {term.name}</h1>
+				<p class="page-lead">{count}件の記事があります。</p>
+			</div>
+			<div class="post-list">
+				{term.posts.map((post) => <PostRow post={post} maxTags={3} headingLevel="h2" />)}
+			</div>
+		</section>
+	</div>
+</BaseLayout>

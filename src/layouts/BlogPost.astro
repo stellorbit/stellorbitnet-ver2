@@ -3,14 +3,17 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ArticleShareBar from '../components/ArticleShareBar.astro';
 import BaseHead from '../components/BaseHead.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import GiscusComments from '../components/GiscusComments.astro';
 import Header from '../components/Header.astro';
 import PostRow from '../components/PostRow.astro';
+import Sidebar from '../components/Sidebar.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { SITE_TITLE } from '../consts';
 import { getListedPosts } from '../lib/posts';
+import { termUrl } from '../lib/taxonomy';
 
 interface Props {
   title: string;
@@ -36,6 +39,11 @@ const currentSlug = Astro.url.pathname.replace(/^\/posts\//, '').replace(/\/$/, 
 const allPosts = await getListedPosts();
 const currentPost = allPosts.find((post) => post.slug === currentSlug);
 const primaryCategory = currentPost?.primaryCategory;
+const categories = currentPost?.categories ?? [];
+const tags = currentPost?.tags ?? [];
+const parentCrumb = primaryCategory
+  ? { label: primaryCategory, href: termUrl('category', primaryCategory) }
+  : { label: '記事一覧', href: '/posts/' };
 const relatedPosts = primaryCategory
   ? allPosts
       .filter((post) => post.slug !== currentSlug && post.primaryCategory === primaryCategory)
@@ -82,14 +90,14 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
+      name: 'ホーム',
       item: Astro.site?.href ?? 'https://stellorbit.net',
     },
     {
       '@type': 'ListItem',
       position: 2,
-      name: '記事一覧',
-      item: new URL('/posts/', Astro.site).href,
+      name: parentCrumb.label,
+      item: new URL(parentCrumb.href, Astro.site).href,
     },
     {
       '@type': 'ListItem',
@@ -117,6 +125,9 @@ const breadcrumbSchema = {
   <body>
     <Header />
     <main class="page-shell">
+      <div class="shell layout">
+      <div class="layout__main">
+      <Breadcrumbs items={[parentCrumb, { label: title }]} />
       <article class="post-sheet">
         <div class="hero-image">
           {
@@ -138,7 +149,11 @@ const breadcrumbSchema = {
               }
               {isAiGenerated && <span class="badge-ai">AI生成記事</span>}
             </div>
-            {primaryCategory && <p class="post-row__cat">{primaryCategory}</p>}
+            {categories.length > 0 && (
+              <ul class="category-list" aria-label="カテゴリ">
+                {categories.map((name) => <li><a href={termUrl('category', name)}>{name}</a></li>)}
+              </ul>
+            )}
             <h1>{title}</h1>
             <p>{description}</p>
           </div>
@@ -146,6 +161,11 @@ const breadcrumbSchema = {
           <div class="prose">
             <slot />
           </div>
+          {tags.length > 0 && (
+            <ul class="tag-list tag-list--article" aria-label="タグ">
+              {tags.map((name) => <li><a href={termUrl('tag', name)}>#{name}</a></li>)}
+            </ul>
+          )}
           <ArticleShareBar title={title} url={Astro.url.href} />
           {
             relatedPosts.length > 0 && (
@@ -162,6 +182,9 @@ const breadcrumbSchema = {
           <GiscusComments />
         </div>
       </article>
+      </div>
+      <Sidebar />
+      </div>
     </main>
     <Footer />
   </body>

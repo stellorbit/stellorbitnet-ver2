@@ -4,6 +4,15 @@ const today = new Date();
 
 <footer>
 	<div class="shell footer-inner">
+		<nav aria-label="フッターメニュー">
+			<ul class="footer-menu">
+				<li><a href="/">ホーム</a></li>
+				<li><a href="/posts/">記事一覧</a></li>
+				<li><a href="/about">このサイトについて</a></li>
+				<li><a href="/contact">お問い合わせ</a></li>
+				<li><a href="/privacy-policy">プライバシーポリシー</a></li>
+			</ul>
+		</nav>
 		<p class="footer-title">軌道を描こう。【改】</p>
 		<p class="footer-copy">
 			PC、制作環境、Web、デジタルカルチャーを扱う個人ブログ。
@@ -13,25 +22,35 @@ const today = new Date();
 </footer>
 <style>
 	footer {
-		padding: 3.5rem 0 4rem;
-		border-top: 1px solid var(--line);
-		background:
-			radial-gradient(circle at top, rgba(176, 106, 67, 0.12), transparent 42%),
-			linear-gradient(180deg, rgba(252, 248, 242, 0.7), rgba(252, 248, 242, 0.96));
+		padding: 2rem 0 2.5rem;
+		background: var(--main);
+		color: #ffffff;
 	}
 	.footer-inner {
 		text-align: center;
 	}
+	.footer-menu {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 1.25rem;
+		margin: 0 0 1.25rem;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9rem;
+	}
+	.footer-menu a {
+		color: #ffffff;
+	}
 	.footer-title {
 		margin: 0;
-		color: var(--ink-strong);
 		font-weight: 700;
 	}
 	.footer-copy,
 	.footer-meta {
-		margin: 0.7rem auto 0;
-		color: var(--muted);
+		margin: 0.5rem auto 0;
+		color: #d5dfec;
 		max-width: 42rem;
-		font-size: 0.95rem;
+		font-size: 0.9rem;
 	}
 </style>

@@ -7,31 +7,17 @@ import { getListedPosts } from '../lib/posts';
 const posts = await getListedPosts();
 ---
 
-<BaseLayout title="Home" description={SITE_DESCRIPTION}>
+<BaseLayout title="ホーム" description={SITE_DESCRIPTION}>
 	<div class="shell">
-		<section class="hero-panel hero-panel--compact">
-			<div class="hero-copy hero-copy--compact">
-				<p class="eyebrow">Notes and Reviews</p>
-				<h1>PC、制作環境、Webまわりの記録。</h1>
-				<p>
-					実体験ベースのレビュー、検証、長文メモをまとめています。トップページからそのまま記事を追える構成です。
-				</p>
-				<div class="hero-actions">
-					<a class="button-link--ghost" href="/about/">サイトについて</a>
-				</div>
-			</div>
-		</section>
-
-		<section class="content-panel" style="margin-top: 1.5rem;">
+		<section class="content-panel">
 			<div class="page-heading">
-				<p class="eyebrow">Articles</p>
-				<h2 class="page-heading__title">記事一覧</h2>
+				<h1>PC、制作環境、Webまわりの記録。</h1>
 				<p class="page-lead">
-					公開済みの記事を新しい順に表示しています。
+					実体験ベースのレビュー、検証、長文メモを新しい順に掲載しています。
 				</p>
 			</div>
 			<div class="post-list">
-				{posts.map((post) => <PostRow post={post} maxTags={3} />)}
+				{posts.map((post) => <PostRow post={post} maxTags={3} headingLevel="h2" />)}
 			</div>
 		</section>
 	</div>

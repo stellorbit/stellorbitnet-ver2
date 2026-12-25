@@ -155,8 +155,8 @@ export const astroPosts: AstroPostMeta[] = [
     title: "【自腹レビュー】デロンギ　マルチダイナミックヒーター「MDHU12」との戦い。新品よりお得な買い方も。",
     description: "クリスマス終わりの 2025 年 12 月、以前からすごく気になっていた暖房器具を導入しました。",
     pubDate: new Date("2026-02-01"),
-    tags: ["暖房","家電","オイルヒーター・オイルレスヒーター"],
-    categories: ["レビュー"],
+    tags: ["暖房","デロンギ","オイルヒーター・オイルレスヒーター"],
+    categories: ["レビュー","家電"],
     headings: [
       { depth: 2, slug: "2026-年光熱費との戦いに新兵器新凶器", text: "2026 年、光熱費との戦いに新兵器（新凶器？）" },
       { depth: 3, slug: "prレンタルした製品の-amazon-リンク", text: "【PR】レンタルした製品の Amazon リンク" },

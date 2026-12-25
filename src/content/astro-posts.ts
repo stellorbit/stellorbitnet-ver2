@@ -192,7 +192,7 @@ export const astroPosts: AstroPostMeta[] = [
     description: "ProToolsを布教する者の責任として、初期導入の手順を指南します。",
     pubDate: new Date("2026-03-31"),
     tags: ["ProTools"],
-    categories: ["音楽","DTM","DAW"],
+    categories: ["DTM・DAW"],
     headings: [
       { depth: 2, slug: "protools-install", text: "ProToolsの下準備～インストール" },
       { depth: 3, slug: "letsbuy-audioif", text: "「ASIOドライバ」の準備を推奨。できればオーディオIFを買おう。" },

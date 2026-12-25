@@ -297,8 +297,8 @@ export const astroPosts: AstroPostMeta[] = [
 		title: "【雑記】だから僕はForza Horizon 6をやめた。 ～ 痛車BAN騒動と改善しない不具合",
 		description: "2026年9月、大人気AAAタイトルのレーシングゲーム「Forza Horizon 6」にて、痛車リバリーを作成しているユーザーを中心に大量にBANされる自体が発生した。その光景を見て、自分は見切りをつけることにした。放置されている不具合、Xboxクラウドの規制、それに伴う負担増…そして今後の危険性。「FH6から撤退する」という選択を取った理由を解説していく。",
 		pubDate: new Date("2026-09-24"),
-		tags: ["Forza Horizon 6", "Xbox Cloud Gaming", "痛車"],
-		categories: ["PC/IT", "ゲーム"],
+		tags: ["Forza Horizon 6","Xbox Cloud Gaming"],
+		categories: ["PC・IT関連","ゲーム"],
 		headings: [
 		  { depth: 2, slug: "intro", text: "人気タイトルで大騒動。そのきっかけ" },
 		  { depth: 2, slug: "summary", text: "まずは騒動の詳細を簡潔に要約" },

@@ -366,7 +366,7 @@ export const astroPosts: AstroPostMeta[] = [
 		description: "「ホロじゃん」こと「ホロライブ麻雀」の初日レビュー。雀魂や麻雀一番街、ほか麻雀ゲームから様々な利点を取り、更に動きや機能を洗練させた麻雀ゲームという印象。",
 		pubDate: new Date("2026-11-25"),
 		updatedDate: new Date("2026-12-25"),
-		tags: ["ホロじゃん","雀魂","麻雀一番街","天鳳","MJ"],
+		tags: ["ホロじゃん"],
 		categories: ["ゲーム","レビュー","麻雀"],
 		headings: [
 		  { depth: 2, slug: "intro", text: "前から期待していた「ホロじゃん」、自身の誕生日についにリリース。" },

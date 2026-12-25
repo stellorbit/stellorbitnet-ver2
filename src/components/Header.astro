@@ -19,7 +19,15 @@ import HeaderLink from './HeaderLink.astro';
 </nav>
 <div class="shell ad-admax">
 <!-- admax -->
-<script is:inline src="https://adm.shinobi.jp/s/e5326e8d05e79cfd3e6fde0153a62c27"></script>
+<script is:inline>
+	/* 枠の幅がPC用バナー(728px)以上ならPC用、未満ならスマホ用(320x50)だけを読み込む */
+	{
+		const tagId = document.currentScript.parentElement.clientWidth >= 728
+			? 'e5326e8d05e79cfd3e6fde0153a62c27'
+			: '1fb79439969ddb2071b1145a1bdba6d3';
+		document.write('<script src="https://adm.shinobi.jp/s/' + tagId + '"><\/script>');
+	}
+</script>
 <!-- admax -->
 </div>
 <style>
@@ -64,10 +72,16 @@ import HeaderLink from './HeaderLink.astro';
 			justify-content: center;
 		}
 	}
-	/* 広告は728px固定のため、狭い画面ではこの枠内だけを横スクロールにする */
+	/* 広告は固定幅のため、枠より広い場合はこの枠内だけを横スクロールにする */
 	.ad-admax {
 		margin-top: 1rem;
 		text-align: center;
 		overflow-x: auto;
+	}
+	/* 幅320pxの端末でもスマホ用バナーが収まるよう、左右の余白をなくす */
+	@media (max-width: 720px) {
+		.ad-admax {
+			width: 100%;
+		}
 	}
 </style>

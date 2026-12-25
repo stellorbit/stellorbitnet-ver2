@@ -17,6 +17,7 @@ import HeaderLink from './HeaderLink.astro';
 		<HeaderLink href="/privacy-policy">プライバシーポリシー</HeaderLink>
 	</div>
 </nav>
+<p class="shell ad-notice">当サイトはアフィリエイト広告を利用しています。</p>
 <div class="shell ad-pr">
 	<p class="ad-pr__label">【PR】</p>
 	<script is:inline>
@@ -99,5 +100,13 @@ import HeaderLink from './HeaderLink.astro';
 		.ad-pr__sp {
 			display: none;
 		}
+	}
+	.ad-notice {
+		margin-top: 0.75rem;
+		margin-bottom: 0;
+		color: var(--muted);
+		font-size: 0.8rem;
+		line-height: 1.6;
+		text-align: right;
 	}
 </style>

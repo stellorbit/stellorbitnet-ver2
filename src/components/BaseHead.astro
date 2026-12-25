@@ -33,6 +33,10 @@ const isArticle = Boolean(article);
 <!-- Google AdSense（is:inline で Astro に加工させず、そのまま出力する） -->
 <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4429980471487611"
      crossorigin="anonymous"></script>
+<!-- バリューコマース LinkSwitch（提携先への通常リンクをアフィリエイトリンクに変換する） -->
+<script is:inline type="text/javascript" language="javascript">
+    var vc_pid = "892787938";
+</script><script is:inline type="text/javascript" src="//aml.valuecommerce.com/vcdal.js" async></script>
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />

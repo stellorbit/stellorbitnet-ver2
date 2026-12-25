@@ -335,8 +335,8 @@ export const astroPosts: AstroPostMeta[] = [
 		title: "【不毛な戦い】ゲーミングPC vs PS5の戦い、そもそも「比較対象」が違う。",
 		description: "またもバトルクエストSNSことXで開戦した「ゲーミングPC vs PS5」の戦い。もうええて。",
 		pubDate: new Date("2026-10-20"),
-		tags: ["PS5", "ゲーミングPC", "自作PC", "BTO"],
-		categories: ["PC/IT", "ゲーム"],
+		tags: ["PS5","ゲーミングPC","自作PC","BTO"],
+		categories: ["PC・IT関連","ゲーム"],
 		headings: [
 		  { depth: 2, slug: "intro", text: "不毛な戦いは観測する限り5日は続いている。" },
 		  { depth: 2, slug: "大前提-ゲーム機は-ゲームをするための機器-として特化している", text: "大前提、ゲーム機は「ゲームをするための機器」として特化している" },

@@ -79,7 +79,7 @@ export const astroPosts: AstroPostMeta[] = [
     description: "皆さんのProToolsに対する「イメージ」を私がぶち破ります。",
     pubDate: new Date("2026-03-29"),
     tags: ["ProTools"],
-    categories: ["音楽","DTM","DAW"],
+    categories: ["DTM・DAW"],
     headings: [
       { depth: 2, slug: "protoolsに対するイメージってどんなの", text: "ProToolsに対するイメージってどんなの？" },
       { depth: 2, slug: "protoolsはそんなに特殊ではない", text: "ProToolsはそんなに特殊ではない" },

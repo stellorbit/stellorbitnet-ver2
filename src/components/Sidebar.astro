@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import categoryParents from '../content/categories.json';
+import profile from '../content/profile.json';
 import { getListedPosts } from '../lib/posts';
 import { getTerms, termUrl } from '../lib/taxonomy';
 
@@ -8,15 +10,16 @@ const TAG_COUNT = 20;
 
 const posts = await getListedPosts();
 const recentPosts = posts.slice(0, RECENT_POST_COUNT);
-const categories = getTerms(posts, 'category');
+const categories = getTerms(posts, 'category', categoryParents);
+const topCategories = categories.filter((term) => !term.parent);
 const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 ---
 
 <aside class="sidebar" aria-label="サイドバー">
 	<section class="widget">
 		<h2 class="widget__title">プロフィール</h2>
-		<p class="widget__name">ひうが a.k.a. 猛攻型ことねP</p>
-		<p class="widget__text">PC、制作環境、Webまわりを実体験ベースで記録しています。</p>
+		<p class="widget__name">{profile.name}</p>
+		{profile.text && <p class="widget__text">{profile.text}</p>}
 		<a href="/about/">このサイトについて</a>
 	</section>
 
@@ -44,14 +47,29 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 		<h2 class="widget__title">カテゴリ</h2>
 		<ul class="widget__categories">
 			{
-				categories.map((term) => (
-					<li>
-						<a href={termUrl('category', term.name)}>
-							<span>{term.name}</span>
-							<span class="widget__count">{term.posts.length}</span>
-						</a>
-					</li>
-				))
+				topCategories.map((term) => {
+					const subTerms = categories.filter((sub) => sub.parent === term.slug);
+					return (
+						<li>
+							<a href={termUrl('category', term.name)}>
+								<span>{term.name}</span>
+								<span class="widget__count">{term.posts.length}</span>
+							</a>
+							{subTerms.length > 0 && (
+								<ul class="widget__subcategories">
+									{subTerms.map((sub) => (
+										<li>
+											<a href={termUrl('category', sub.name)}>
+												<span>{sub.name}</span>
+												<span class="widget__count">{sub.posts.length}</span>
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					);
+				})
 			}
 		</ul>
 	</section>
@@ -104,8 +122,13 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 		font-weight: 700;
 		color: var(--ink-strong);
 	}
+	.widget__name,
+	.widget__text {
+		overflow-wrap: anywhere;
+	}
 	.widget__text {
 		margin: 0 0 0.5rem;
+		white-space: pre-line;
 	}
 	.widget__recent li + li,
 	.widget__categories li + li {
@@ -147,6 +170,12 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 	}
 	.widget__count {
 		color: var(--muted);
+	}
+	.widget .widget__subcategories {
+		padding-left: 1rem;
+	}
+	.widget__subcategories li {
+		border-top: 1px solid var(--line);
 	}
 	.widget__tags {
 		display: flex;

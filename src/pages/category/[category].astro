@@ -1,17 +1,24 @@
 ---
 import PostRow from '../../components/PostRow.astro';
+import categoryParents from '../../content/categories.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getListedPosts } from '../../lib/posts';
-import { getTerms, isIndexableTerm } from '../../lib/taxonomy';
+import { getTerms, isIndexableTerm, termUrl } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
-	return getTerms(await getListedPosts(), 'category').map((term) => ({
+	const terms = getTerms(await getListedPosts(), 'category', categoryParents);
+	return terms.map((term) => ({
 		params: { category: term.slug },
-		props: { term },
+		props: {
+			term,
+			parentTerm: terms.find((other) => other.slug === term.parent),
+			subTerms: terms.filter((other) => other.parent === term.slug),
+		},
 	}));
 }
 
-const { term } = Astro.props;
+const { term, parentTerm, subTerms } = Astro.props;
+const parentCrumbs = parentTerm ? [{ label: parentTerm.name, href: termUrl('category', parentTerm.name) }] : [];
 const count = term.posts.length;
 ---
 
@@ -19,13 +26,22 @@ const count = term.posts.length;
 	title={`${term.name}の記事`}
 	description={`カテゴリ「${term.name}」の記事一覧（${count}件）。`}
 	noindex={!isIndexableTerm('category', count)}
-	breadcrumbs={[{ label: term.name }]}
+	breadcrumbs={[...parentCrumbs, { label: term.name }]}
 >
 	<div class="shell">
 		<section class="content-panel">
 			<div class="page-heading">
 				<h1>カテゴリ: {term.name}</h1>
 				<p class="page-lead">{count}件の記事があります。</p>
+				{subTerms.length > 0 && (
+					<ul class="category-list" aria-label="子カテゴリ">
+						{subTerms.map((sub) => (
+							<li>
+								<a href={termUrl('category', sub.name)}>{sub.name}（{sub.posts.length}）</a>
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
 			<div class="post-list">
 				{term.posts.map((post) => <PostRow post={post} maxTags={3} headingLevel="h2" />)}

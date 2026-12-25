@@ -11,9 +11,10 @@ import Header from '../components/Header.astro';
 import PostRow from '../components/PostRow.astro';
 import Sidebar from '../components/Sidebar.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import categoryParents from '../content/categories.json';
 import { SITE_TITLE } from '../consts';
 import { getListedPosts } from '../lib/posts';
-import { termUrl } from '../lib/taxonomy';
+import { getTerms, termUrl, toTermSlug } from '../lib/taxonomy';
 
 interface Props {
   title: string;
@@ -41,9 +42,13 @@ const currentPost = allPosts.find((post) => post.slug === currentSlug);
 const primaryCategory = currentPost?.primaryCategory;
 const categories = currentPost?.categories ?? [];
 const tags = currentPost?.tags ?? [];
-const parentCrumb = primaryCategory
-  ? { label: primaryCategory, href: termUrl('category', primaryCategory) }
-  : { label: '記事一覧', href: '/posts/' };
+// パンくず: 親カテゴリがあれば、その下にカテゴリを並べる
+const categoryTerms = getTerms(allPosts, 'category', categoryParents);
+const primaryTerm = categoryTerms.find((term) => term.slug === toTermSlug(primaryCategory ?? ''));
+const parentTerm = categoryTerms.find((term) => term.slug === primaryTerm?.parent);
+const categoryCrumbs = primaryCategory
+  ? [...(parentTerm ? [parentTerm.name] : []), primaryCategory].map((name) => ({ label: name, href: termUrl('category', name) }))
+  : [{ label: '記事一覧', href: '/posts/' }];
 const relatedPosts = primaryCategory
   ? allPosts
       .filter((post) => post.slug !== currentSlug && post.primaryCategory === primaryCategory)
@@ -93,15 +98,15 @@ const breadcrumbSchema = {
       name: 'ホーム',
       item: Astro.site?.href ?? 'https://stellorbit.net',
     },
+    ...categoryCrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: crumb.label,
+      item: new URL(crumb.href, Astro.site).href,
+    })),
     {
       '@type': 'ListItem',
-      position: 2,
-      name: parentCrumb.label,
-      item: new URL(parentCrumb.href, Astro.site).href,
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
+      position: categoryCrumbs.length + 2,
       name: title,
       item: canonicalURL.href,
     },
@@ -127,7 +132,7 @@ const breadcrumbSchema = {
     <main class="page-shell">
       <div class="shell layout">
       <div class="layout__main">
-      <Breadcrumbs items={[parentCrumb, { label: title }]} />
+      <Breadcrumbs items={[...categoryCrumbs, { label: title }]} />
       <article class="post-sheet">
         <div class="hero-image">
           {

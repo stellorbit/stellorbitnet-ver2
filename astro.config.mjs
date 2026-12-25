@@ -5,6 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { astroPosts } from './src/content/astro-posts.ts';
+import categoryParents from './src/content/categories.json';
 import { getTerms, isIndexableTerm } from './src/lib/taxonomy.ts';
 
 // draft: true の記事と非公開ページは、本番ビルドの出力とサイトマップから除外する（dev では閲覧可）
@@ -23,7 +24,7 @@ const hiddenPaths = ['/tools/', '/chorddraft/', '/chordlaunchpad/'];
 
 // noindex にするカテゴリページ（タグページはすべて noindex）
 const noindexCategoryPaths = new Set(
-  getTerms(astroPosts.filter((post) => !post.draft), 'category')
+  getTerms(astroPosts.filter((post) => !post.draft), 'category', categoryParents)
     .filter((term) => !isIndexableTerm('category', term.posts.length))
     .map((term) => `/category/${term.slug}/`),
 );

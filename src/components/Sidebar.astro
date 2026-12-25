@@ -81,6 +81,11 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 		</ul>
 	</section>
 
+	<div class="widget-pr">
+		<p class="widget-pr__label">【PR】</p>
+<script is:inline language="javascript" src="//ad.jp.ap.valuecommerce.com/servlet/jsbanner?sid=3762243&pid=892787947"></script><noscript><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3762243&pid=892787947" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3762243&pid=892787947" border="0"></a></noscript>
+	</div>
+
 	<section class="widget">
 		<h2 class="widget__title">タグ</h2>
 		<ul class="widget__tags">
@@ -122,6 +127,14 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 	}
 	/* 枠が300pxより狭い端末では、バナーを縦横比を保って縮める */
 	.widget-pr a img {
+		max-width: 100%;
+		height: auto;
+	}
+	/* スクリプトが書き込む広告は :global で指定する。広告がないときは【PR】の表記ごと隠す */
+	:global(.widget-pr:not(:has(a img))) {
+		display: none;
+	}
+	:global(.widget-pr a img) {
 		max-width: 100%;
 		height: auto;
 	}

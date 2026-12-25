@@ -147,23 +147,6 @@ export const astroPosts: AstroPostMeta[] = [
     ],
   },
   {
-    slug: 'x-com-deprecate',
-    title: "\"X（旧Twitter）の「コミュニティ機能」5月6日に廃止。後継機能としてチャット機能に「グループチャット」を追加。\"",
-    description: "Xのプロダクト責任者が「コミュニティの廃止」と「グループチャットの追加」をポストで発表。実質的な猶予は2週間程度。",
-    pubDate: new Date("2026-04-23"),
-    tags: ["SNS","X","Twitter"],
-    categories: ["PC/IT"],
-		draft: true,
-    headings: [
-      { depth: 2, slug: "intro", text: "Xのプロダクト責任者から発表された衝撃の内容。" },
-      { depth: 2, slug: "nikitasaid", text: "2つの「大きな変更」" },
-      { depth: 3, slug: "groupchat", text: "グループチャット機能" },
-      { depth: 3, slug: "com-deprecation", text: "「コミュニティ」機能の非推奨・廃止" },
-      { depth: 2, slug: "impact", text: "影響と今後の展望" },
-      { depth: 3, slug: "mycommunity", text: "実は影響をモロに受けています・・・" }
-    ],
-  },
-  {
     slug: 'fl-studio-rto',
     title: "【DAW小咄】FL StudioにはRent-to-Ownがよく似合う。早く実装してくれ。",
     description: "「一度買えば生涯無料」が魅力のDAW「FL Studio」。しかし初期費用は3万円と高い。さらなる普及の突破口となる「Rent-to-Own」とは！？。",

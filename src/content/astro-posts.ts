@@ -337,7 +337,7 @@ export const astroPosts: AstroPostMeta[] = [
 		description: "麻雀における「運」と「実力」の比率は、自分は7割くらいが運だと思っています。なぜ世界最強が「あっち向いてホイよりクソゲー」と言うのか、点棒の奪い合いというゲーム性とメンタル面から真面目に考えます。",
 		pubDate: new Date("2026-12-19"),
 		tags: [],
-		categories: ["麻雀","ゲーム","コラム"],
+		categories: ["麻雀"],
 		headings: [
 		  { depth: 2, slug: "four-players", text: "「４人で点棒を奪い合う」というゲーム性。奪うか、奪われるか" },
 		  { depth: 2, slug: "skill-and-tiles", text: "腕と配牌・ツモは比例しない" },

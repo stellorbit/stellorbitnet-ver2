@@ -124,7 +124,7 @@ export const astroPosts: AstroPostMeta[] = [
     description: "「初心者におすすめのDAWって何？」 という質問に、真っ向から答えます。",
     pubDate: new Date("2025-12-15"),
     tags: ["音楽制作","歌ってみた","MIX師","作曲"],
-    categories: ["音楽","DTM","DAW"],
+    categories: ["DTM・DAW"],
     headings: [
       { depth: 2, slug: "皆が忘れている創作系ソフトの大前提", text: "皆が忘れている、創作系ソフトの「大前提」" },
       { depth: 3, slug: "価格面", text: "価格面" },

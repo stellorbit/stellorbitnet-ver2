@@ -99,7 +99,7 @@ export const astroPosts: AstroPostMeta[] = [
   {
     slug: 'backtowin11',
     title: "Linuxを多種試し、メインとしてRocky LinuxとDebianを使った結果、Windows11に戻った。",
-    description: "現在のPCになる前はRyzen(Zen3)で組んでいた。いかんせん流用品が多く、経年劣化の懸念もあった。",
+    description: "Windowsに少しうんざりしてLinuxをメインでしばらく使って挫折するまでのお話。",
     pubDate: new Date("2026-03-01"),
     tags: ["Linux","Windows","PC"],
     categories: ["PC・IT関連"],

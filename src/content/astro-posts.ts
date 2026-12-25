@@ -13,25 +13,6 @@ export interface AstroPostMeta {
 
 export const astroPosts: AstroPostMeta[] = [
   {
-    slug: 'win11-kb5083631-preview',
-    title: "【Windows11 リリースプレビュー】大幅な動作改善・機能強化を含む「KB5083631」リリース。Windowsの品質改善が早くも動き出す？",
-    description: "Windows Insider Program参加者を対象に、「KB5083631」がリリース。エクスプローラー・設定ウィンドウ・FAT32の容量制限緩和など、幅広い改善と強化が盛り込まれている。",
-    pubDate: new Date("2026-04-23"),
-    tags: ["Windows","Windows11","Microsoft","Windows Update","PC"],
-    categories: ["PC/IT"],
-		draft: true,
-    headings: [
-      { depth: 2, slug: "windows11-quality-improvement-kb5083631-release", text: "Windows11の品質改善が早くも動き出す？「KB5083631」リリース" },
-      { depth: 2, slug: "preview-update-installation-and-notes", text: "プレビュー更新の取得方法と注意事項" },
-      { depth: 2, slug: "main-improvements-in-kb5083631", text: "KB5083631の主な改善点" },
-      { depth: 3, slug: "file-explorer-behavior-improvements", text: "エクスプローラーの挙動改善" },
-      { depth: 3, slug: "settings-window-improvements", text: "設定ウィンドウの機能強化" },
-      { depth: 3, slug: "ai-feature-improvements", text: "AI関連の機能強化" },
-      { depth: 3, slug: "other-improvements", text: "その他の改善点" },
-      { depth: 2, slug: "conclusion", text: "まとめ：機能改善によるMSの「誠意」はユーザーに届くのか？" }
-    ],
-  },
-  {
     slug: 'protools-presentation',
     title: "【ProTools布教 第一章】DTMerにはいっぺんでいいから「ProTools」を触ってみてほしい。",
     description: "皆さんのProToolsに対する「イメージ」を私がぶち破ります。",

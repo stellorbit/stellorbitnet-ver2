@@ -230,13 +230,11 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'fl-studio-rto',
-    title:
-      '【DAW小咄】FL StudioにはRent-to-Ownがよく似合う。早く実装してくれ。',
-    description:
-      '「一度買えば生涯無料」が魅力のDAW「FL Studio」。しかし初期費用は3万円と高い。さらなる普及の突破口となる「Rent-to-Own」とは！？。',
-    pubDate: new Date('2026-05-06'),
-    tags: ['DTM', 'DAW', '音楽制作', 'FL Studio', 'サブスク', 'レンタル'],
-    categories: ['DTM'],
+    title: "【DAW小咄】FL StudioにはRent-to-Ownがよく似合う。早く実装してくれ。",
+    description: "「一度買えば生涯無料」が魅力のDAW「FL Studio」。しかし初期費用は3万円と高い。さらなる普及の突破口となる「Rent-to-Own」とは！？。",
+    pubDate: new Date("2026-05-06"),
+    tags: ["FL Studio"],
+    categories: ["音楽","DTM","DAW"],
     headings: [
       { depth: 2, slug: "fl-weakness", text: "FL Studioの「唯一」の弱点" },
       { depth: 3, slug: "fl-grade", text: "FL Studioの各種グレード" },

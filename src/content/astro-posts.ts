@@ -249,8 +249,8 @@ export const astroPosts: AstroPostMeta[] = [
 		title: "Xbox Cloud Gamingで低スペックでもForza Horizon 6を快適プレイ。この体験から思う今後のPCのあり方。",
 		description: "GPUが内蔵グラフィックしかないPCで「Xbox Cloud Gaming」を使用し、Forza Horizon 6をプレイしてみたところ、ほぼ違和感なくプレイが可能でした。そこから思う今後のPCの「形」を自分なりに占ってみます。",
 		pubDate: new Date("2026-06-07"),
-		tags: ["Xbox", "クラウド", "PRリンク有り"],
-		categories: ["PC/IT", "ゲーム"],
+		tags: ["Xbox","クラウド","PRリンク有り"],
+		categories: ["PC・IT関連","ゲーム"],
 		headings: [
 		  { depth: 2, slug: "intro", text: "高スペックPCでなくても最新タイトルが遊べる、「Xbox Cloud Gaming」から見るPCの未来" },
 		  { depth: 2, slug: "xboxcloudgaming", text: "Xbox Cloud Gamingとは？" },

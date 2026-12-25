@@ -75,12 +75,11 @@ export const astroPosts: AstroPostMeta[] = [
   },
   {
     slug: 'protools-presentation',
-    title:
-      '【ProTools布教 第一章】DTMerにはいっぺんでいいから「ProTools」を触ってみてほしい。',
-    description: '皆さんのProToolsに対する「イメージ」を私がぶち破ります。',
-    pubDate: new Date('2026-03-29T09:03:40+09:00'),
-    tags: ['ProTools', '音楽制作', 'DTM', 'DAW'],
-    categories: ['音楽'],
+    title: "【ProTools布教 第一章】DTMerにはいっぺんでいいから「ProTools」を触ってみてほしい。",
+    description: "皆さんのProToolsに対する「イメージ」を私がぶち破ります。",
+    pubDate: new Date("2026-03-29"),
+    tags: ["ProTools"],
+    categories: ["音楽","DTM","DAW"],
     headings: [
       { depth: 2, slug: "protoolsに対するイメージってどんなの", text: "ProToolsに対するイメージってどんなの？" },
       { depth: 2, slug: "protoolsはそんなに特殊ではない", text: "ProToolsはそんなに特殊ではない" },

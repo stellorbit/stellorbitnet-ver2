@@ -17,11 +17,6 @@ import HeaderLink from './HeaderLink.astro';
 		<HeaderLink href="/privacy-policy">プライバシーポリシー</HeaderLink>
 	</div>
 </nav>
-<div class="shell ad-admax">
-<!-- admax -->
-<script is:inline src="https://adm.shinobi.jp/o/957340d2c38ff6d6cbb21615470e3dfc"></script>
-<!-- admax -->
-</div>
 <style>
 	header {
 		background: var(--main);
@@ -62,18 +57,6 @@ import HeaderLink from './HeaderLink.astro';
 		}
 		.global-nav__list {
 			justify-content: center;
-		}
-	}
-	/* 広告は固定幅のため、枠より広い場合はこの枠内だけを横スクロールにする */
-	.ad-admax {
-		margin-top: 1rem;
-		text-align: center;
-		overflow-x: auto;
-	}
-	/* 幅320pxの端末でもスマホ用バナーが収まるよう、左右の余白をなくす */
-	@media (max-width: 720px) {
-		.ad-admax {
-			width: 100%;
 		}
 	}
 </style>

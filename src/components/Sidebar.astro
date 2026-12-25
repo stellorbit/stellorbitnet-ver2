@@ -43,15 +43,6 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 		</ul>
 	</section>
 
-	<!-- admax -->
-	<script is:inline>
-		/* 2カラム表示(PC)のときだけ読み込む。幅の境目は global.css の .layout と同じ */
-		if (!window.matchMedia('(max-width: 960px)').matches) {
-			document.write('<script src="https://adm.shinobi.jp/s/ecf330dfc286107be0787977f9a9e5ec"><\/script>');
-		}
-	</script>
-	<!-- admax -->
-
 	<section class="widget">
 		<h2 class="widget__title">カテゴリ</h2>
 		<ul class="widget__categories">
@@ -95,15 +86,6 @@ const tags = getTerms(posts, 'tag').slice(0, TAG_COUNT);
 			}
 		</ul>
 	</section>
-
-	<!-- admax -->
-	<script is:inline>
-		/* 2カラム表示(PC)のときだけ読み込む。幅の境目は global.css の .layout と同じ */
-		if (!window.matchMedia('(max-width: 960px)').matches) {
-			document.write('<script src="https://adm.shinobi.jp/s/c5c93d2fa34aa27829a1137a0baf149f"><\/script>');
-		}
-	</script>
-	<!-- admax -->
 </aside>
 
 <style>

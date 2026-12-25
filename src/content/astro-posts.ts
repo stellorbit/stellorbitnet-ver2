@@ -357,7 +357,7 @@ export const astroPosts: AstroPostMeta[] = [
 		description: "現在、GitHub及びMicrosoftストアにて公開中の音楽制作支援ツール「ChordLaunchpad」について、不具合や使いにくさ、実行の遅さなどが出ていました。そのため、C#/WinUI3からC++をベースに作り直すことにしました。",
 		pubDate: new Date("2026-11-04"),
 		tags: ["ChordLaunchpad","ChordLaunch"],
-		categories: ["自作ツール","ChordLaunch"],
+		categories: ["自作ツール"],
 		headings: [],
 	},
 	{

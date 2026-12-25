@@ -286,8 +286,8 @@ export const astroPosts: AstroPostMeta[] = [
 		title: "Windowsの余計なアプリをアンインストールするのに「Antigravity」などのAIエージェントはどれだけ効くのか？",
 		description: "Windows 11で余計なアプリをいちいち削除したり、テレメトリ設定やら固定キーやら変えるの面倒って方が多いと思います。そんなときに「Codex」や「Antigravity」などのエージェントは味方になってくれるのか検証！",
 		pubDate: new Date("2026-09-13"),
-		tags: ["Windows掃除","Windows11","設定","Antigravity","Codex","AIエージェント"],
-		categories: ["PC/IT","検証","AI活用"],
+		tags: ["Antigravity","Codex","AIエージェント"],
+		categories: ["PC・IT関連","検証","生成AI"],
 		headings: [
 		  { depth: 2, slug: "intro", text: "Windowsのいろんなアプリやら設定やら、めんどくさいよね。" }
 		],

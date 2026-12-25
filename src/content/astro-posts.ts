@@ -230,7 +230,7 @@ export const astroPosts: AstroPostMeta[] = [
     description: "「一度買えば生涯無料」が魅力のDAW「FL Studio」。しかし初期費用は3万円と高い。さらなる普及の突破口となる「Rent-to-Own」とは！？。",
     pubDate: new Date("2026-05-06"),
     tags: ["FL Studio"],
-    categories: ["音楽","DTM","DAW"],
+    categories: ["DTM・DAW"],
     headings: [
       { depth: 2, slug: "fl-weakness", text: "FL Studioの「唯一」の弱点" },
       { depth: 3, slug: "fl-grade", text: "FL Studioの各種グレード" },

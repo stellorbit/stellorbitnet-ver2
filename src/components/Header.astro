@@ -17,6 +17,17 @@ import HeaderLink from './HeaderLink.astro';
 		<HeaderLink href="/privacy-policy">プライバシーポリシー</HeaderLink>
 	</div>
 </nav>
+<div class="shell ad-pr">
+	<p class="ad-pr__label">【PR】</p>
+	<script is:inline>
+		/* 画面幅が761px以上ならデスクトップ用、未満ならモバイル用だけを読み込む（下の noscript 用の切り替え幅と同じ） */
+		document.write(window.matchMedia('(min-width: 761px)').matches
+			? '<script language="javascript" src="//ad.jp.ap.valuecommerce.com/servlet/jsbanner?sid=3762243&pid=892787919"><\/script>'
+			: '<script language="javascript" src="//ad.jp.ap.valuecommerce.com/servlet/jsbanner?sid=3762243&pid=892787925"><\/script>');
+	</script>
+	<div class="ad-pr__pc"><noscript><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3762243&pid=892787919" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3762243&pid=892787919" border="0"></a></noscript></div>
+	<div class="ad-pr__sp"><noscript><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3762243&pid=892787925" rel="nofollow"><img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3762243&pid=892787925" border="0"></a></noscript></div>
+</div>
 <style>
 	header {
 		background: var(--main);
@@ -57,6 +68,36 @@ import HeaderLink from './HeaderLink.astro';
 		}
 		.global-nav__list {
 			justify-content: center;
+		}
+	}
+	.ad-pr {
+		margin-top: 1rem;
+		text-align: center;
+		line-height: 0;
+	}
+	.ad-pr__label {
+		margin: 0 0 0.35rem;
+		color: var(--muted);
+		font-size: 0.8rem;
+		line-height: 1.6;
+	}
+	/* 広告はスクリプトが書き込むため :global で指定する。広告がないときは【PR】の表記ごと隠す */
+	:global(.ad-pr:not(:has(a img))) {
+		display: none;
+	}
+	:global(.ad-pr a img) {
+		max-width: 100%;
+		height: auto;
+	}
+	/* JavaScriptが無効な場合の代替画像は、画面幅に合う方だけを表示する */
+	@media (max-width: 760px) {
+		.ad-pr__pc {
+			display: none;
+		}
+	}
+	@media (min-width: 761px) {
+		.ad-pr__sp {
+			display: none;
 		}
 	}
 </style>
